@@ -7,7 +7,7 @@ import lombok.Getter;
 /**
  * Common status enum (Enabled/Disabled)
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-11
  */
 @AllArgsConstructor

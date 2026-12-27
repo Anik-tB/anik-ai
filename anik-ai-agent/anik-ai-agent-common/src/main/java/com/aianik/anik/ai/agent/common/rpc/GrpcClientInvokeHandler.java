@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit;
  * <p>
  * Unified processing of timeout control, retry logic, and monitoring indicators
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-12
  */
 @Slf4j

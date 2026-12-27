@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
  * Supports multiple transmission methods: SSE, HTTP stream, Stdio process
  * Agent can call third-party tools and resources through MCP
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_mcp_server")

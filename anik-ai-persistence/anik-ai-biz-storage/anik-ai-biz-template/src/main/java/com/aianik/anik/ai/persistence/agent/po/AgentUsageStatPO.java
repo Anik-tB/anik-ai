@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  * Usage statistics by Agent and user dimensions
  * Aggregate statistics on messages, sessions and other indicators by day
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_agent_usage_stat")

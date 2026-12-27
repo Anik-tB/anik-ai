@@ -1,0 +1,9 @@
+Anik AI
+Based on Snail AI, https://github.com/aizuda/snail-ai
+Copyright the Snail AI authors (opensnail / aizuda)
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Changes made in this repository:
+- renamed from Snail AI to Anik AI, comments translated into English
+- gRPC calls between server and agent nodes are refused without a valid app token
+- validation errors no longer repeat the rejected value (it could be a password)

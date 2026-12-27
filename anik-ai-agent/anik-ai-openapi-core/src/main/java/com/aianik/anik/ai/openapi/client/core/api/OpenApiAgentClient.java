@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * OpenAPI Agent queries the client interface
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 public interface OpenApiAgentClient {

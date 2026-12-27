@@ -5,7 +5,7 @@ import java.lang.annotation.*;
 /**
  * Server callback method mapping annotations
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-12
  */
 @Target(ElementType.METHOD)

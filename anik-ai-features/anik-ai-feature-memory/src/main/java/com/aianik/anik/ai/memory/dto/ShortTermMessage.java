@@ -10,7 +10,7 @@ import java.io.Serializable;
 /**
  * Short-term memory messages - used to communicate session history across storage media
  *
- * author: openanik
+ * author: opensnail
  * date: 2026-03-26
  */
 @Data

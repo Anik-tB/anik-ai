@@ -19,7 +19,7 @@ import java.util.List;
 /**
  * OpenAPI session management interface
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @RestController

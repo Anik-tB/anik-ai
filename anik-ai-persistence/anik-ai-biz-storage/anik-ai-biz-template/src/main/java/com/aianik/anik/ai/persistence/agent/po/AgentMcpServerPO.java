@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
  * Represents the many-to-many relationship between Agent and MCP Server
  * An Agent can bind multiple MCP Servers to enhance the Agent's capabilities
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_agent_mcp_server")

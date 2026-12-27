@@ -6,7 +6,7 @@ import io.grpc.stub.StreamObserver;
 /**
  * gRPC Server-Streaming request handler.
  *
- * @author openanik
+ * @author opensnail
  */
 public interface GrpcStreamingRequestHandler {
 

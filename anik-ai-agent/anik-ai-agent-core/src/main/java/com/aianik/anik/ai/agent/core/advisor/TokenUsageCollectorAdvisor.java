@@ -13,7 +13,7 @@ import reactor.core.publisher.Flux;
  * <p>
  * Model configurationenable {@code streamUsage(true)} is required so that OpenAI will return usage data in the final SSE chunk.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-20
  */
 public class TokenUsageCollectorAdvisor implements StreamAdvisor {

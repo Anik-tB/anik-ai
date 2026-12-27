@@ -12,7 +12,7 @@ import java.util.Map;
 /**
  * Chat dispatch request
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 @Data

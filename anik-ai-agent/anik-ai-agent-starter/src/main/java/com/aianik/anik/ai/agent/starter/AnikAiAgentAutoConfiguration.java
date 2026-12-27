@@ -46,7 +46,7 @@ import com.aianik.anik.ai.agent.common.counter.ActiveChatCounter;
 /**
  * Anik-AI Agent client automatic configuration
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 @Slf4j
@@ -60,6 +60,15 @@ public class AnikAiAgentAutoConfiguration {
     private GrpcChannelProvider grpcChannelProvider;
 
     // ==================== Core Components ====================
+
+    /** Chats may start commands on this node, so only the server that knows the token may send them. */
+    @Bean
+    public com.aianik.anik.ai.common.grpc.handler.GrpcRequestGuard agentRequestGuard(AnikAiAgentProperties props) {
+        return request -> props.getToken() != null && !props.getToken().isBlank()
+                && java.security.MessageDigest.isEqual(
+                        props.getToken().getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                        request.getToken().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
 
     @Bean
     public ActiveChatCounter activeChatCounter() {

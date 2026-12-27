@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
  * User info persistent object
  * Table: anik_ai_user
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @Data

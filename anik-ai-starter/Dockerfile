@@ -1,7 +1,7 @@
 # Bell Labs Spring official recommended image, can solve the operation problems of ARM chip domestic operating system
 FROM bellsoft/liberica-openjdk-debian:21-cds
 
-LABEL maintainer="openanik"
+LABEL maintainer="opensnail"
 LABEL app-name="anik-ai-server"
 LABEL description="Anik AI is an open-source enterprise AI Agent platform built on Java 25, Spring Boot 4, and Spring AI 2.0, providing a secure, controllable, and scalable distributed architecture for developing and operating intelligent agents."
 

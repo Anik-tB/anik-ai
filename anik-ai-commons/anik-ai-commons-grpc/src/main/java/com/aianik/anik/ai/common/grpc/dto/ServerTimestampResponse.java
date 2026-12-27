@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * Server-side timestamp response (generic response object)
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-11
  */
 @Data

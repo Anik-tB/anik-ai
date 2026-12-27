@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 /**
  * Default interface
  *
- * @author: openanik
+ * @author: opensnail
  * @date : 2022-03-28 22:17
  */
 @Controller

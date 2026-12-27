@@ -28,7 +28,7 @@ import java.util.List;
  * }
  * </pre>
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-05-24
  */
 @Slf4j

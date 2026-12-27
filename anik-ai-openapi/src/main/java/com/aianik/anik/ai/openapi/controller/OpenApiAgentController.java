@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * OpenAPI Agent query interface
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @RestController

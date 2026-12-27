@@ -9,7 +9,7 @@ import java.util.concurrent.ThreadLocalRandom;
 /**
  * Random routing strategy
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 @Component

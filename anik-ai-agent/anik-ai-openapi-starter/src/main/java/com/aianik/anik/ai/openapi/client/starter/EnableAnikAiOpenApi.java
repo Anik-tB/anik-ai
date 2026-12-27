@@ -10,7 +10,7 @@ import java.lang.annotation.Target;
 /**
  * enable Anik AI OpenAPI client
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @Target(ElementType.TYPE)

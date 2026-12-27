@@ -7,7 +7,7 @@ import lombok.Getter;
 /**
  * Upload decision making of a single file: decision making type + hit dimension + conflict document
  *
- * @author openanik
+ * @author opensnail
  */
 @Getter
 @AllArgsConstructor

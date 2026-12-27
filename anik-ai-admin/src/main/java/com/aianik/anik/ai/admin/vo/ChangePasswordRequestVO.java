@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * User self-service password change request VO
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-28
  */
 @Data

@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * Chat streaming response
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 @Data

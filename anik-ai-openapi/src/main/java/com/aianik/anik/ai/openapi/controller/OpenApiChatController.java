@@ -14,7 +14,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 /**
  * OpenAPI conversational interface
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @RestController

@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 /**
  * OpenAPI session management service
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @Service

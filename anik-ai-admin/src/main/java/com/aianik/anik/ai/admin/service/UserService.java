@@ -38,7 +38,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * User service
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-07-12
  */
 @Service

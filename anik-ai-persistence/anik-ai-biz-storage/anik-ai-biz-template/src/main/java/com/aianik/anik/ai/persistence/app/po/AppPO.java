@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  *
  * Used to manage and isolate configuration, data, Agent and other resources of different applications
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_app")

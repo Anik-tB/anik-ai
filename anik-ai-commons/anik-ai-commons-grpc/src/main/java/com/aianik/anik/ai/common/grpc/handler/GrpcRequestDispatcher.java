@@ -11,7 +11,7 @@ import java.util.Map;
 /**
  * gRPC request unified dispatcher - shared by Server / Client, routed by {@link GrpcRequestHandler#supports(String)}.
  *
- * @author openanik
+ * @author opensnail
  */
 @Component
 @RequiredArgsConstructor
@@ -19,11 +19,15 @@ public class GrpcRequestDispatcher {
 
     private final List<GrpcRequestHandler> unaryHandlers;
     private final List<GrpcStreamingRequestHandler> streamingHandlers;
+    private final List<GrpcRequestGuard> guards;
 
     public GrpcAnikAiResult dispatchUnary(long reqId, String uri, Map<String, String> headers, String body) {
         GrpcHandlerRequest request = GrpcHandlerRequest.builder()
                 .reqId(reqId).uri(uri).headers(headers).body(body).build();
 
+        if (!allowed(request)) {
+            return GrpcDispatchResults.unauthorized(reqId);
+        }
         for (GrpcRequestHandler handler : unaryHandlers) {
             if (handler.supports(uri)) {
                 return handler.handle(request).toBuilder().setReqId(reqId).build();
@@ -37,6 +41,11 @@ public class GrpcRequestDispatcher {
         GrpcHandlerRequest request = GrpcHandlerRequest.builder()
                 .reqId(reqId).uri(uri).headers(headers).body(body).build();
 
+        if (!allowed(request)) {
+            observer.onError(io.grpc.Status.UNAUTHENTICATED
+                    .withDescription("Token validation failed").asRuntimeException());
+            return;
+        }
         for (GrpcStreamingRequestHandler handler : streamingHandlers) {
             if (handler.supports(uri)) {
                 handler.handle(request, observer);
@@ -45,5 +54,10 @@ public class GrpcRequestDispatcher {
         }
         observer.onNext(GrpcDispatchResults.unknownUri(reqId, uri));
         observer.onCompleted();
+    }
+
+    /** Without a guard every request is refused. */
+    private boolean allowed(GrpcHandlerRequest request) {
+        return !guards.isEmpty() && guards.stream().allMatch(guard -> guard.allowed(request));
     }
 }

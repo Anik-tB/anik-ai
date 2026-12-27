@@ -1,5 +1,5 @@
 FROM bellsoft/liberica-openjdk-debian:21-cds
-LABEL maintainer="openanik"
+LABEL maintainer="opensnail"
 
 ADD ./target/anik-ai-agent-example.jar anik-ai-agent-example.jar
 

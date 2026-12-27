@@ -8,7 +8,7 @@ import java.lang.annotation.Target;
 /**
  * Path parameter annotation
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @Target(ElementType.PARAMETER)

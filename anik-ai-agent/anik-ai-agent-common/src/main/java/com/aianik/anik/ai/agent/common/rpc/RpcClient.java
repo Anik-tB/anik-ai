@@ -18,7 +18,7 @@ import java.util.Map;
 /**
  * Request Server interface
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-12
  */
 public interface RpcClient {

@@ -20,7 +20,7 @@ import java.util.List;
  * Tokens in Redis naturally expire after 30 minutes, but temporary resources will become orphans.
  * This task scans once an hour and completely cleans up resources with bizType=DOCUMENT_PREVIEW and more than 1 hour old.
  *
- * @author openanik
+ * @author opensnail
  */
 @Slf4j
 @Component

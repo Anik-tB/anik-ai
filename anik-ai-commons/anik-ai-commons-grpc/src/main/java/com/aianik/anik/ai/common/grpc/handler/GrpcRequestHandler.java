@@ -5,7 +5,7 @@ import com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiResult;
 /**
  * gRPC Unary Request Handler — Policy interface for routing by URI.
  *
- * @author openanik
+ * @author opensnail
  */
 public interface GrpcRequestHandler {
 

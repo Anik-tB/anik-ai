@@ -10,7 +10,7 @@ import java.util.Map;
 /**
  * LRU routing policy (least recently used)
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-09
  */
 @Component

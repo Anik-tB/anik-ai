@@ -6,7 +6,7 @@ import lombok.Getter;
 /**
  * Agent conversation record and other status
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-07-09
  */
 @AllArgsConstructor

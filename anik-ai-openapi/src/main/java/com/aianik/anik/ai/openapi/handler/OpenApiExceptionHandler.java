@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 /**
  * OpenAPI unified abnormal processing
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @Slf4j

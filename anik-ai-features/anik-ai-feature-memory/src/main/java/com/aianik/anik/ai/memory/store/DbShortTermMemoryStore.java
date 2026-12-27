@@ -30,7 +30,7 @@ import java.util.stream.Collectors;
  *
  * Activation method: anik.ai.memory.short-term.store-type: db
  *
- * author: openanik
+ * author: opensnail
  * date: 2026-05-09
  */
 @Slf4j

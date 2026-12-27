@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * Update user request VO
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-28
  */
 @Data

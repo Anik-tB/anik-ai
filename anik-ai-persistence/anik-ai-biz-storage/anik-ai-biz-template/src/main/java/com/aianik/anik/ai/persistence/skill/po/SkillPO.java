@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  * Skills can contain SKILL.md definitions and supporting files (scripts, References, etc.)
  * Supports reading from DB or file system/object storage
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_skill")

@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
  * Complete change audit log recording every memory
  * Supports version backtracking, audit tracking, change analysis, etc.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_memory_conversation_history")

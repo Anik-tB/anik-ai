@@ -8,7 +8,7 @@ import lombok.Getter;
  * Article processing status
  * </p>
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-07-19
  */
 @AllArgsConstructor

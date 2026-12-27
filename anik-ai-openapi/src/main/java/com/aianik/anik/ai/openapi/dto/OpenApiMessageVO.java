@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 /**
  * OpenAPI message logging
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @Data

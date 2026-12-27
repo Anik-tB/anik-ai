@@ -9,7 +9,7 @@ import java.util.Objects;
 /**
  * Processing actions during hit deduplication
  *
- * @author openanik
+ * @author opensnail
  */
 @Getter
 @AllArgsConstructor

@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Upload preview returns: token + prediction results of each file
  *
- * @author openanik
+ * @author opensnail
  */
 @Data
 @AllArgsConstructor

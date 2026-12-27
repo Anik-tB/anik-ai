@@ -48,7 +48,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * - Commit: Recheck the decision making (TOCTOU) in the knowledge base lock, and execute the storage according to the user's final selection.
  * - cancel: delete temporary resources and expired tokens
  *
- * @author openanik
+ * @author opensnail
  */
 @Slf4j
 @Service

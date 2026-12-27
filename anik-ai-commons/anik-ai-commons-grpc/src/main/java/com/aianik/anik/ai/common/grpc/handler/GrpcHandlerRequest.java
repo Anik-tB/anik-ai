@@ -11,7 +11,7 @@ import java.util.Map;
  * <p>
  * Unified input object, replaces raw Map parameters in Handler.
  *
- * @author openanik
+ * @author opensnail
  */
 @Data
 @Builder

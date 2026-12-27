@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * Retrieve memory context request
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-12
  */
 @Data

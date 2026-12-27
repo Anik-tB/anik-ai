@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * Chat flow events (HTTP pushed to frontend in line-delimited JSON format)
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 @Data

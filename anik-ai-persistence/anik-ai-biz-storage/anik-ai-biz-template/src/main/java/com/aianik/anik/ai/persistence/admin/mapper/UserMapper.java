@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  *
  * </p>
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-07-12
  */
 public interface UserMapper extends BaseMapper<UserPO> {

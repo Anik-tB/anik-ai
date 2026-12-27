@@ -4,7 +4,7 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * author: openanik
+ * author: opensnail
  * date: 2025-07-23
  */
 @Configuration

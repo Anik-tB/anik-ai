@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 /**
  * OpenAPI Agent query service
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @Service

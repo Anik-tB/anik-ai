@@ -22,7 +22,7 @@ import java.util.*;
  * <p>
  * Connects to the MCP service from the mcpServers descriptor list in dispatch data and returns a ToolCallback.
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 @Slf4j

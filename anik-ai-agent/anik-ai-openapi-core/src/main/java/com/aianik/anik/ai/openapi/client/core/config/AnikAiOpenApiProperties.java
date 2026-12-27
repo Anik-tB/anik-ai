@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * OpenAPI client configuration properties
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @Data

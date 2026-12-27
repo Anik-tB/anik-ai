@@ -21,7 +21,7 @@ import java.util.function.Supplier;
  * <p>
  * Supports two flush modes: time-triggered and quantity-triggered, thread-safe, CAS lock-free design.
  *
- * @author openanik
+ * @author opensnail
  */
 @Slf4j
 public class SlidingRingWindow<T> {

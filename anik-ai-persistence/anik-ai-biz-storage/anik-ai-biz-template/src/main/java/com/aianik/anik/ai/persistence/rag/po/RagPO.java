@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  * The knowledge base consists of multiple documents and vector library
  * Supports flexible configuration of multiple vector libraries and search engines
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_rag")

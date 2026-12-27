@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
  *
  * </p>
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-02
  */
 @Component

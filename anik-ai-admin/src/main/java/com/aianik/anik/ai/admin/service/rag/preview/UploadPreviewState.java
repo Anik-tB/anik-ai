@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Preview status: stored in Redis, parsed and played back during commit
  *
- * @author openanik
+ * @author opensnail
  */
 @Data
 @AllArgsConstructor

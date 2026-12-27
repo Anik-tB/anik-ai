@@ -19,7 +19,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * Server-side gRPC server (receives client-side heartbeat and result reporting)
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 @Slf4j

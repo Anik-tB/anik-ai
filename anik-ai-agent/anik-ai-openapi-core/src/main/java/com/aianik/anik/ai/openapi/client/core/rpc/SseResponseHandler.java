@@ -12,7 +12,7 @@ import java.io.IOException;
  * <p>
  * Read the SSE stream line by line, parse event/data pairs, and distribute to SseEventListener.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 public final class SseResponseHandler {

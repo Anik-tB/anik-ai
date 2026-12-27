@@ -15,7 +15,7 @@ import java.util.List;
  *   <li>{@code applyAfter}: Execute {@code afterResponse} in reverse order of Order</li>
  * </ul>
  *
- * @author openanik
+ * @author opensnail
  */
 public class AnikAiInterceptorChain {
 

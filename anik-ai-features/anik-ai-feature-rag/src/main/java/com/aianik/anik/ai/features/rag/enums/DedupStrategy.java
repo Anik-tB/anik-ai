@@ -9,7 +9,7 @@ import java.util.Objects;
 /**
  * Knowledge base document uploading deduplication strategy
  *
- * @author openanik
+ * @author opensnail
  */
 @Getter
 @AllArgsConstructor

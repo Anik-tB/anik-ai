@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
  * Record the information and status of each client node in the distributed system
  * Used for load balancing, health checking and resource allocation
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_client_node")

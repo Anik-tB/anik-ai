@@ -10,7 +10,7 @@ import java.util.TreeMap;
 /**
  * Consistent hash routing (conversation affinity based on conversationId)
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 @Component

@@ -7,7 +7,7 @@ import lombok.Getter;
 /**
  * Deduplication check results: whether it is hit, hit dimensions, conflicting old documents
  *
- * @author openanik
+ * @author opensnail
  */
 @Getter
 @AllArgsConstructor

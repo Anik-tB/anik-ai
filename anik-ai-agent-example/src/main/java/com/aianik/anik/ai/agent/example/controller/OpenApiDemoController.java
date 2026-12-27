@@ -41,7 +41,7 @@ import java.util.concurrent.CompletableFuture;
  * Visit Swagger UI: http://localhost:17889/swagger-ui.html
  * </pre>
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-25
  */
 @Slf4j

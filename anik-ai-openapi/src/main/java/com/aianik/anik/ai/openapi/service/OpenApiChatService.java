@@ -20,7 +20,7 @@ import java.util.concurrent.TimeoutException;
  * OpenAPI conversation service (simplified)
  * AgentChatService has been removed, this service retains the interface signature to ensure compatibility
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @Slf4j

@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * Fixed routing strategy (always select the first instance, suitable for single client scenarios)
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-09
  */
 @Component

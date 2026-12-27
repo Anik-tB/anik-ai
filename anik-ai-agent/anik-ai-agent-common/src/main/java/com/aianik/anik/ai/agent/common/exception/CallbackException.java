@@ -5,7 +5,7 @@ import com.aianik.anik.ai.common.execption.AnikAiException;
 /**
  * Server callback basics abnormal
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-12
  */
 public class CallbackException extends AnikAiException {

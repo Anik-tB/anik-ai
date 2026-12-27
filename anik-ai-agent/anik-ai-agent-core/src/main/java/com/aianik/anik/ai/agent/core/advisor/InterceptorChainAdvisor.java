@@ -14,7 +14,7 @@ import java.util.List;
  * <p>
  * Delegate to {@link AnikAiInterceptorChain} to execute before (forward sequence) / after (reverse sequence).
  *
- * @author openanik
+ * @author opensnail
  */
 public class InterceptorChainAdvisor implements BaseAdvisor {
 

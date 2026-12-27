@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * vector model interface
- * author: openanik
+ * author: opensnail
  * date: 2026-03-04
  */
 public interface AnikEmbeddingModel extends Model {

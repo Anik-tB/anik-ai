@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * OpenAPI session tool class (ThreadLocal, working with OpenApiAuthInterceptor)
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 public final class OpenApiSessionUtils {

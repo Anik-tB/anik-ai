@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
  * Store supporting files (scripts, documents, References, etc.) in the Skill package
  * These files together with the SKILL.md definition form a complete Skill package
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_skill_file")

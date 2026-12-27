@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  * Supports multiple storage types: vector library (PG_VECTOR/Milvus/ES), file storage, etc.
  * Multiple instances of the same type can be configured to achieve load balancing or disaster recovery
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_store_instance")

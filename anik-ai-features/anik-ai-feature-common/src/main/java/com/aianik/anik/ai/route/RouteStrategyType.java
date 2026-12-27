@@ -3,7 +3,7 @@ package com.aianik.anik.ai.route;
 /**
  * Routing policy type constants
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 public final class RouteStrategyType {

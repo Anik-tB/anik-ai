@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  * A session contains multiple conversation records (AgentConversationRecordPO)
  * Supports session management, title, creation time, etc.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_agent_conversation")

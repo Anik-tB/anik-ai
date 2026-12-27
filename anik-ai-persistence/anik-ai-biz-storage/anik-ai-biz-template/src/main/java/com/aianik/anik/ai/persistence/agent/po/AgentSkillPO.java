@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
  * Represents the many-to-many relationship between Agent and Skill
  * An Agent can be bound to multiple Skills and can be called during a conversation.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_agent_skill")

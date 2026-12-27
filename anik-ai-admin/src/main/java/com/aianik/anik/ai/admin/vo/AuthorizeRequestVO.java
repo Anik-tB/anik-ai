@@ -8,7 +8,7 @@ import lombok.Data;
  *
  * </p>
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-07-13
  */
 @Data

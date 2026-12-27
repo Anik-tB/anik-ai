@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * active conversation counter (Agent instance level sharing)
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 public class ActiveChatCounter {

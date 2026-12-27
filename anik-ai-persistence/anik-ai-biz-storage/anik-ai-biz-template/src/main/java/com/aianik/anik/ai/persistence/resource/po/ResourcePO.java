@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  * Supports associations with multiple storage backends and business types
  * Used to manage avatars, file uploads, material libraries, etc.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_resource")

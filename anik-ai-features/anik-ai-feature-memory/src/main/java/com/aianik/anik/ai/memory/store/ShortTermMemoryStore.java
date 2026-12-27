@@ -11,7 +11,7 @@ import java.util.List;
  * Supports multiple storage media (Redis, JVM memory, etc.) through policy mode,
  * This is achieved by configuring the anik.ai.memory.short-term.store-type switch.
  *
- * author: openanik
+ * author: opensnail
  * date: 2026-03-26
  */
 public interface ShortTermMemoryStore {

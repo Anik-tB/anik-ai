@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * Short-term memory history query parameter
  *
- * @author openanik
+ * @author opensnail
  */
 @Data
 @Builder

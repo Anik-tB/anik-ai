@@ -16,7 +16,7 @@ import java.util.concurrent.TimeoutException;
  * Collect all chunks of streaming chat into buffer,
  * Block and wait for completion via CountDownLatch, returning the complete text.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @Slf4j

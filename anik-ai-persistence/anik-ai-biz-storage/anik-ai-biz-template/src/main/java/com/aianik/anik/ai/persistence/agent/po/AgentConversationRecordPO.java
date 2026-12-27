@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
  * Record every conversation message between user and Agent
  * Supports multiple rounds of conversation tracking, context recovery, memory retrieval, etc.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_agent_conversation_record")

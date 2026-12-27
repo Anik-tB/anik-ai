@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * Client-side heartbeat registration task (sending heartbeat to Server every 10 seconds)
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 @Slf4j

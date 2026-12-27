@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  * Represents the smallest semantic unit after segmentation of knowledge base documents
  * Each chunk is a text fragment that can be vectorized and retrieved independently
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_rag_chunk")

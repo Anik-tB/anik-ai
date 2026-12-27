@@ -38,7 +38,7 @@ import java.util.StringJoiner;
  * Based on JDK dynamic proxy, parse @OpenApiMapping annotation,
  * Automatically build and send HTTP requests, supporting SSE streaming responses.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 public class OpenApiHttpInvokeHandler implements InvocationHandler {

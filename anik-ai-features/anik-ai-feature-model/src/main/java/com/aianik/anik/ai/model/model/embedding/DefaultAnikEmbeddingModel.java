@@ -25,7 +25,7 @@ import java.util.List;
  * Default vector model implementation
  * Provides a unified vectorized interface that supports multiple providers and configurations
  *
- * author: openanik
+ * author: opensnail
  * date: 2026-03-04
  */
 @Service

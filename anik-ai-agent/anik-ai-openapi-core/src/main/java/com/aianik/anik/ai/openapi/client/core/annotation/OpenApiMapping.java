@@ -8,7 +8,7 @@ import java.lang.annotation.Target;
 /**
  * OpenAPI interface method mapping annotations
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @Target(ElementType.METHOD)

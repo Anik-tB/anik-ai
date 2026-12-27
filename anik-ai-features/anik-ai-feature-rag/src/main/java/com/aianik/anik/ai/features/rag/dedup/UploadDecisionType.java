@@ -3,7 +3,7 @@ package com.aianik.anik.ai.features.rag.dedup;
 /**
  * Upload decision making type
  *
- * @author openanik
+ * @author opensnail
  */
 public enum UploadDecisionType {
 

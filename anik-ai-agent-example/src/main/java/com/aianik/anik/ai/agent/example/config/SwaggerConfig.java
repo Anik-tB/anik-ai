@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * Swagger configuration
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-25
  */
 @Configuration

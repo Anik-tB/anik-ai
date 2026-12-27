@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Commit result: the final landing status of each file (including TOCTOU conflict alarm)
  *
- * @author openanik
+ * @author opensnail
  */
 @Data
 @AllArgsConstructor

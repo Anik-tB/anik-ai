@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * author: openanik
+ * author: opensnail
  * date: 2026-03-04
  */
 public interface ChatModel extends Model {

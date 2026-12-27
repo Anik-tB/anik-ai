@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * Upload preview: single file prediction results
  *
- * @author openanik
+ * @author opensnail
  */
 @Data
 @AllArgsConstructor

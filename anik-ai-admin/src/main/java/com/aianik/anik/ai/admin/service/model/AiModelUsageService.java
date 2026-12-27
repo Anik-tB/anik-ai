@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 /**
  * AI model usage statistics service
  * 
- * @author openanik
+ * @author opensnail
  * @since 2026-04-20
  */
 @Slf4j

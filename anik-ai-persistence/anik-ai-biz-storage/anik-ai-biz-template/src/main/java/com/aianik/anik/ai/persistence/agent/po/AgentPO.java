@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  * Represents an AI assistant/Agent, including its configuration, capabilities, memory, knowledge base and other information
  * Supports multiple capability combinations: MCP, Skill, web search, knowledge base, memory, etc.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_agent")

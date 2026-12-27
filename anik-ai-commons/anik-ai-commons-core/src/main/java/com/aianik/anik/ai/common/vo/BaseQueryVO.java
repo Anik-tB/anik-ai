@@ -6,7 +6,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * @author openanik
+ * @author opensnail
  * @date 2022-02-27
  * @since 2.0
  */

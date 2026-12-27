@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * Save conversation history request
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-12
  */
 @Data

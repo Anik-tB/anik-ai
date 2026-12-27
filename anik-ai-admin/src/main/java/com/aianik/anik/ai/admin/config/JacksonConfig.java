@@ -22,7 +22,7 @@ import static com.aianik.anik.ai.common.constants.SystemConstants.YYYY_MM_DD_HH_
  * Jackson overall situation configuration
  * Unified configuration of date and time formatting
  *
- * @Author: openanik
+ * @Author: opensnail
  * @Date: 2018/09/27 12:52
  */
 

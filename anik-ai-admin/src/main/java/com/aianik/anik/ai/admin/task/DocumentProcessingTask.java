@@ -16,7 +16,7 @@ import java.util.List;
  * Document processing scheduled tasks
  * Scan documents in PENDING state and process them one by one (parse, slice, vectorize)
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-28
  */
 @Slf4j

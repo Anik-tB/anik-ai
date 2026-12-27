@@ -6,7 +6,7 @@ import java.lang.annotation.*;
  * Callback method parameter annotation
  * Used to mark parameter names and support dynamic agents to automatically build parameter maps.
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-12
  */
 @Target(ElementType.PARAMETER)

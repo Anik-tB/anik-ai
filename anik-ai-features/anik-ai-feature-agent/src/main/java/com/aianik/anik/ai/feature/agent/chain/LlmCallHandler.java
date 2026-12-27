@@ -29,6 +29,7 @@ public class LlmCallHandler implements AgentChatHandler {
     private static final int DEFAULT_SHORT_TERM_WINDOW = 20;
 
     private final ChatResultPersistService chatResultPersistService;
+    private final com.aianik.anik.ai.persistence.app.mapper.AppMapper appMapper;
 
     @Value("${server.port:8080}")
     private int serverHttpPort;
@@ -69,13 +70,26 @@ public class LlmCallHandler implements AgentChatHandler {
                     ctx.getTargetClient().getChannel(),
                     UriConstants.CHAT_DISPATCH,
                     dispatchBody,
-                    Map.of(),
+                    agentHeaders(ctx),
                     new ChatStreamObserver(ctx, chatResultPersistService, shortTermWindow));
             ctx.setStreamDispatchStarted(true);
         } catch (Exception e) {
             ctx.setStreamDispatchStarted(false);
             throw e;
         }
+    }
+
+    /** The agent node only accepts chats that carry its own app id and token. */
+    private Map<String, String> agentHeaders(AgentChatContext ctx) {
+        com.aianik.anik.ai.persistence.app.po.AppPO app = appMapper.selectOne(
+                new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<com.aianik.anik.ai.persistence.app.po.AppPO>()
+                        .eq(com.aianik.anik.ai.persistence.app.po.AppPO::getAppId, ctx.getAgent().getAppId()));
+        if (app == null) {
+            throw new IllegalStateException("App does not exist: " + ctx.getAgent().getAppId());
+        }
+        return Map.of(
+                com.aianik.anik.ai.common.grpc.constant.HeaderConstants.APP_ID, app.getAppId(),
+                com.aianik.anik.ai.common.grpc.constant.HeaderConstants.TOKEN, app.getToken());
     }
 
     private ChatDispatchRequest buildDispatchRequest(AgentChatContext ctx) {

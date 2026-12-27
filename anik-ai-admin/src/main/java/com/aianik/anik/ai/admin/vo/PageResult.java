@@ -6,7 +6,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * @author: openanik
+ * @author: opensnail
  * @date : 2022-02-16 14:07
  */
 @Data

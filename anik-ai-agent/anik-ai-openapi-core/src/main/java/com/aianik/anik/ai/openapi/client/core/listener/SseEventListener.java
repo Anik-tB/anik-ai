@@ -5,7 +5,7 @@ package com.aianik.anik.ai.openapi.client.core.listener;
  * <p>
  * Used to receive real-time text, thought processes, and completion/error events for streaming conversations.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 public interface SseEventListener {

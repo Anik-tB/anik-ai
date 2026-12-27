@@ -23,7 +23,7 @@ import java.util.List;
 /**
  * usercontroller
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-07-12
  */
 @RestController

@@ -7,7 +7,7 @@ import lombok.EqualsAndHashCode;
 /**
  * Paginated response
  *
- * @author openanik
+ * @author opensnail
  * @date 2022-02-16
  */
 @Data

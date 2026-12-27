@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
  *
  * Activation mode: anik.ai.memory.short-term.store-type: memory
  *
- * author: openanik
+ * author: opensnail
  * date: 2026-03-26
  */
 @Slf4j

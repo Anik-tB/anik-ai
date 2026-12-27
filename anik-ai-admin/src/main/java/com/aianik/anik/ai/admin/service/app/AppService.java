@@ -27,7 +27,7 @@ import java.util.*;
  * <p>
  * Responsible for the creation, renewal, delete and query of client-side applications, as well as the management of client-side nodes.
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 @Slf4j

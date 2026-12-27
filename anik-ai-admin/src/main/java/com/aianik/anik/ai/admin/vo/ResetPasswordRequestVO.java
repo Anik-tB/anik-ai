@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * Reset password request VO
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-27
  */
 @Data

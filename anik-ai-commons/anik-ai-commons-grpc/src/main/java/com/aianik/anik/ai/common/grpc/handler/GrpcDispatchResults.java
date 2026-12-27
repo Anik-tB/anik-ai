@@ -12,6 +12,14 @@ public final class GrpcDispatchResults {
     private GrpcDispatchResults() {
     }
 
+    public static GrpcAnikAiResult unauthorized(long reqId) {
+        return GrpcAnikAiResult.newBuilder()
+                .setReqId(reqId)
+                .setStatus(STATUS_FAILED)
+                .setMessage("Token validation failed")
+                .build();
+    }
+
     public static GrpcAnikAiResult unknownUri(long reqId, String uri) {
         return GrpcAnikAiResult.newBuilder()
                 .setReqId(reqId)

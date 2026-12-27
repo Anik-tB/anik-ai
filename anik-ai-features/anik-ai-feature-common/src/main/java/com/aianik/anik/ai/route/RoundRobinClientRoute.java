@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicLong;
 /**
  * Polling routing policy
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 @Component

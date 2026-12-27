@@ -10,7 +10,7 @@ import com.aianik.anik.ai.common.model.Result;
 /**
  * OpenAPI Chat client interface
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 public interface OpenApiChatClient {

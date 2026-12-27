@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Commit request: submit final decision per record using previewToken + user choice
  *
- * @author openanik
+ * @author opensnail
  */
 @Data
 public class UploadCommitRequestVO {

@@ -16,7 +16,7 @@ import java.util.Objects;
  * <p>
  * Single responsibility: Query conflict documents based on policies, and give final decision making combined with conflict actions.
  *
- * @author openanik
+ * @author opensnail
  */
 @Component
 @RequiredArgsConstructor

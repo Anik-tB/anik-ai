@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
  *
  * </p>
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-07-19
  */
 @Data

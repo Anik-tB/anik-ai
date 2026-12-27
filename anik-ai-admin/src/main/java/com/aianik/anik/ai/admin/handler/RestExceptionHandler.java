@@ -120,7 +120,7 @@ public class RestExceptionHandler {
                     if (DELIMITER_COLON.contains(defMsg)) {
                         sb.append(error.getField()).append(" ").append(defMsg);
                     } else {
-                        sb.append(error.getField()).append(" ").append(defMsg).append(":").append(rejectedValue);
+                        sb.append(error.getField()).append(" ").append(defMsg);
                     }
                 }
             } else {

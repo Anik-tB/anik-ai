@@ -13,7 +13,7 @@ import java.util.Map;
  * <p>
  * Responsible for managing gRPC connections and request headers with Server, supporting runtime refresh
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-12
  */
 @Component

@@ -32,7 +32,7 @@ import java.util.concurrent.TimeUnit;
  * 3. Pull remote nodes from DB regularly to realize client discovery between clusters
  * 4. DB is downgraded when reading to ensure that cross-node distribution is available
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-08
  */
 @Slf4j
@@ -419,7 +419,10 @@ public class ClientInstanceManager {
                 new LambdaQueryWrapper<AppPO>()
                         .eq(AppPO::getAppId, appId)
                         .eq(AppPO::getStatus, APP_STATUS_ENABLED));
-        return app != null && app.getToken().equals(token);
+        return app != null && app.getToken() != null && token != null
+                && java.security.MessageDigest.isEqual(
+                        app.getToken().getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                        token.getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     // ==================== Instance removal ====================

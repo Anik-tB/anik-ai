@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
  * Supports multiple file types (PDF, Word, TXT, etc.) and storage backends (local, OSS, S3, etc.)
  * The document will be divided into multiple chunks for vectorization and retrieval.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_rag_document")

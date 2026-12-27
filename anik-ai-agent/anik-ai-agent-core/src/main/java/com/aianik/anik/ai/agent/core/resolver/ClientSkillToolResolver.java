@@ -25,7 +25,7 @@ import java.util.List;
  *   <li>{@code http_request} — Makes an HTTP request</li>
  * </ul>
  *
- * @author openanik
+ * @author opensnail
  */
 @Slf4j
 public class ClientSkillToolResolver {

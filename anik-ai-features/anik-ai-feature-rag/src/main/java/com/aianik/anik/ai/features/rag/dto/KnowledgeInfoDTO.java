@@ -5,7 +5,7 @@ package com.aianik.anik.ai.features.rag.dto;
  *
  * </p>
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-05-07
  */
 public class KnowledgeInfoDTO {

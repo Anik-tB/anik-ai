@@ -42,7 +42,7 @@ import java.util.List;
  *     .execute();
  * </pre>
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 public class AnikAiOpenApi {

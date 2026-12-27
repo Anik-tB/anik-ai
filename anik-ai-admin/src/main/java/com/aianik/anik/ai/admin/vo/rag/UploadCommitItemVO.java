@@ -6,7 +6,7 @@ import lombok.Data;
 /**
  * Final per-file decision at commit time (frontend can override row by row)
  *
- * @author openanik
+ * @author opensnail
  */
 @Data
 public class UploadCommitItemVO {

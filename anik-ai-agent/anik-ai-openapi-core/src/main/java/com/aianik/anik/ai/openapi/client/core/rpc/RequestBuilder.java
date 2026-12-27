@@ -10,7 +10,7 @@ import java.time.Duration;
 /**
  * client proxy factory
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 public final class RequestBuilder {

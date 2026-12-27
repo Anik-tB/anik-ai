@@ -1,4 +1,7 @@
-﻿## 🧠 What is Anik AI?
+> **Based on [Snail AI](https://github.com/aizuda/snail-ai) by opensnail / aizuda (Apache License 2.0).**
+> This repository is a renamed copy of Snail AI (state of May 2026) with translated comments and the changes listed in [NOTICE](NOTICE). The platform itself was designed and written by the Snail AI authors.
+
+## 🧠 What is Anik AI?
 
 **Anik AI** is a self-hosted, out-of-the-box enterprise AI agent platform. Connect multiple large language models (LLMs), build and orchestrate intelligent agents, manage knowledge bases with RAG (Retrieval-Augmented Generation), and expose everything through a clean admin UI and standardized OpenAPI — all from a single deployable JAR.
 
@@ -202,4 +205,4 @@ When using this project, please note:
 
 ---
 
-<p align="center">Made with ❤️ by the Anik AI team</p>
+<p align="center">Original work by the <a href="https://github.com/aizuda/snail-ai">Snail AI</a> authors</p>

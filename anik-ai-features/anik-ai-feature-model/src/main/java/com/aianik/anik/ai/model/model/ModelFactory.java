@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 /**
- * author: openanik
+ * author: opensnail
  * date: 2026-03-04
  */
 @Component

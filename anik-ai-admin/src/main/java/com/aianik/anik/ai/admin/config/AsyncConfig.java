@@ -13,7 +13,7 @@ import java.util.concurrent.ThreadPoolExecutor;
  *
  * </p>
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-07-20
  */
 @Configuration

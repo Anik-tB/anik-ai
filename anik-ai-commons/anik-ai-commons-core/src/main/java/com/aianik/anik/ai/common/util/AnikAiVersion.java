@@ -12,7 +12,7 @@ import java.util.jar.JarFile;
 /**
  * Get system version
  *
- * @author: openanik
+ * @author: opensnail
  * @date : 2023-05-22 08:55
  */
 public final class AnikAiVersion {

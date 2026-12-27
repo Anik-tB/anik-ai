@@ -3,7 +3,7 @@ package com.aianik.anik.ai.admin.vo.rag;
 import lombok.Data;
 
 /**
- * author: openanik date: 2025-07-18
+ * author: opensnail date: 2025-07-18
  */
 @Data
 public class ImportRequestVO {

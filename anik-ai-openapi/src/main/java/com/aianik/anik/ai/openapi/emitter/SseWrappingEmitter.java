@@ -15,7 +15,7 @@ import java.util.Map;
  * Call ResponseBodyEmitter.send(text) of AgentChatService
  * Convert to standard SSE event format (event + data) and output to client SDK for analysis.
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @Slf4j

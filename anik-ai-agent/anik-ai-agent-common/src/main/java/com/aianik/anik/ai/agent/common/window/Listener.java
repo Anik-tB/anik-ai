@@ -5,7 +5,7 @@ import java.util.List;
 /**
  * sliding window listener
  *
- * @author openanik
+ * @author opensnail
  */
 @FunctionalInterface
 public interface Listener<T> {

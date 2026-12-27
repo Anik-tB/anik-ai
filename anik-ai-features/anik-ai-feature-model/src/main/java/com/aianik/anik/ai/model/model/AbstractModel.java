@@ -3,7 +3,7 @@ package com.aianik.anik.ai.model.model;
 import com.aianik.anik.ai.model.dto.ModelConfigInfoDTO;
 
 /**
- * author: openanik
+ * author: opensnail
  * date: 2026-03-04
  */
 public abstract class AbstractModel implements Model {

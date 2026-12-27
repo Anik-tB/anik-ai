@@ -9,7 +9,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 /**
  * OpenAPI WebMvc configuration, register authentication interceptor to /openapi/** path
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-24
  */
 @Configuration

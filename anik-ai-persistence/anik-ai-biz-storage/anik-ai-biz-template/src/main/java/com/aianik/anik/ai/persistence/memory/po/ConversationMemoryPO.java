@@ -20,7 +20,7 @@ import java.time.LocalDateTime;
  * Including fact, decision making, Preference, Task progress, etc.
  * Support vectorized storage and semantic retrieval
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-04-14
  */
 @TableName("anik_ai_memory_conversation")

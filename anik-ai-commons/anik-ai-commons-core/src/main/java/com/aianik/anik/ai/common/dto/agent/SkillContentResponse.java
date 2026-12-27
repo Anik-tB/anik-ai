@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * Skill content callback response
  *
- * @author openanik
+ * @author opensnail
  * @date 2025-04-12
  */
 @Data

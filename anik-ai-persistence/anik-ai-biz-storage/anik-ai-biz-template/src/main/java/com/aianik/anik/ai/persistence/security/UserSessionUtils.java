@@ -6,7 +6,7 @@ import com.aianik.anik.ai.persistence.admin.po.UserPO;
 /**
  * User session tool class (ThreadLocal, cooperates with authentication interceptor)
  *
- * @author openanik
+ * @author opensnail
  * @date 2023-11-22 23:14:53
  * @since 2.4.0
  */

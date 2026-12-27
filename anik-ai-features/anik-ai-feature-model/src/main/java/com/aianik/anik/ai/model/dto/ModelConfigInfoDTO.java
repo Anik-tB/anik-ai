@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
  *
  * </p>
  *
- * @author openanik
+ * @author opensnail
  * @date 2026-03-31
  */
 @Data
