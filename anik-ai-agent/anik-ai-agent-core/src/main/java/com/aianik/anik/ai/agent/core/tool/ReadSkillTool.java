@@ -12,7 +12,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -83,21 +82,14 @@ public class ReadSkillTool {
         }
 
         //Caching skillContent
+        Path skillDir = skillDir(tempDir, descriptor.getId(), descriptor.getVersion());
+        try {
+            materializeFiles(skillDir, response);
+        } catch (Exception e) {
+            log.warn("Could not write the files of skill {} to {}", skillName, skillDir, e);
+            return "Error: the files of the skill could not be prepared on this node";
+        }
         contentCache.put(descriptor.getId(), response.getSkillContent());
-
-        // Asynchronously write supporting files to the local temporary directory (without blocking read_skill return)
-        String version = descriptor.getVersion() != null ? descriptor.getVersion() : "1";
-        Path skillDir = Path.of(tempDir, String.valueOf(descriptor.getId()), version);
-        CompletableFuture.runAsync(() -> {
-            try {
-                materializeFiles(skillDir, response);
-                log.info("Skill files materialized to: {}", skillDir);
-            } catch (Exception e) {
-                log.warn("Failed to materialize skill files to temp dir: {}", skillDir, e);
-            }
-        });
-
-        // Return skillContent immediately (consistent with Server-side ReadSkillTool behavior)
         return response.getSkillContent();
     }
 
@@ -105,7 +97,7 @@ public class ReadSkillTool {
      * Get skill temporary directory path (for use by ShellTool)
      */
     public String getSkillDir(Long skillId, String version) {
-        return Path.of(tempDir, String.valueOf(skillId), version != null ? version : "1").toString();
+        return skillDir(tempDir, skillId, version).toString();
     }
 
     private void materializeFiles(Path skillDir, SkillContentResponse response) throws Exception {
@@ -117,7 +109,10 @@ public class ReadSkillTool {
         // Write supporting files
         if (response.getFiles() != null) {
             for (SkillContentResponse.SkillFile file : response.getFiles()) {
-                Path filePath = skillDir.resolve(file.getFilePath());
+                Path filePath = skillDir.resolve(file.getFilePath()).normalize();
+                if (!filePath.startsWith(skillDir)) {
+                    throw new IllegalArgumentException("Illegal path in skill: " + file.getFilePath());
+                }
                 Files.createDirectories(filePath.getParent());
 
                 if ("base64".equals(file.getEncoding())) {
@@ -128,5 +123,11 @@ public class ReadSkillTool {
                 }
             }
         }
+    }
+
+    /** The directory of one version of a skill. A version is a number, never a path. */
+    public static Path skillDir(String tempDir, Long skillId, String version) {
+        String safe = version != null && version.matches("\\d{1,18}") ? version : "1";
+        return Path.of(tempDir).toAbsolutePath().normalize().resolve(String.valueOf(skillId)).resolve(safe);
     }
 }

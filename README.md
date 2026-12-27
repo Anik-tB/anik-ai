@@ -15,7 +15,7 @@
 |---|---|
 | 🤖 **Multi-model Management** | Connect and switch between multiple LLM providers (OpenAI, etc.) from one place |
 | 🧠 **Agent Orchestration** | Build composable, multi-agent workflows with tool and skill support |
-| 📚 **RAG Knowledge Base** | Vector-based retrieval over your documents — supports Milvus & Elasticsearch |
+| 📚 **RAG Knowledge Base** | Search in your documents. Works right away with the built-in vector store; PostgreSQL (pgvector), Milvus and Elasticsearch are possible |
 | 💾 **Long-term Memory** | Agents remember conversations across sessions for contextual coherence |
 | 🔧 **Skill Management** | Extend agent capabilities with configurable, reusable skill definitions |
 | 📁 **Resource Management** | Upload and parse documents (PDF, Office); object storage via MinIO or local disk |
@@ -24,185 +24,112 @@
 
 ---
 
-## 🏗️ Project Structure
+## ⚡ Quick start
 
+### With Docker
+
+```bash
+echo "ANIK_AI_APP_TOKEN=$(openssl rand -hex 24)" > .env
+docker compose up --build
+docker compose exec server cat /data/initial-admin-password.txt
 ```
-anik-ai/
-├── anik-ai-admin/          # Admin REST API layer (Spring MVC controllers, services)
-├── anik-ai-agent/          # Agent orchestration core
-├── anik-ai-commons/        # Shared utilities, exceptions, version info
-├── anik-ai-features/       # Feature modules: RAG, memory, skills, models, resources
-├── anik-ai-openapi/        # Public OpenAPI module for third-party access
-├── anik-ai-persistence/    # Database layer (MyBatis-Plus, mappers, POs)
-├── anik-ai-starter/        # Spring Boot launcher — packages everything into one JAR
-│   └── src/main/resources/
-│       ├── application.yml         # Main config (port, DB, storage)
-│       ├── anik_ai_schema.sql      # Auto-loaded DB schema + seed data
-│       └── admin/                  # Compiled frontend assets (served at /anik-ai/)
-└── docs/
-    └── sql/anik_ai_schema.sql      # Reference copy of the schema
+
+Open <http://localhost:8080/anik-ai/> and sign in as `admin` with that password. Then
+
+1. **Models**: add a chat model (OpenAI or any service with the same API) and, for knowledge bases, an embedding model
+2. **Knowledge base** (optional): choose the *Built-in vector store* and upload documents
+3. **Agents**: create one, choose the app `default`, and chat
+
+### Without Docker
+
+Needs Java 25 and Maven 3.9.
+
+```bash
+mvn package                       # builds everything and runs the tests
+ANIK_AI_BOOTSTRAP_APP_ID=default ANIK_AI_BOOTSTRAP_APP_TOKEN=<20 or more random characters> \
+  java -jar anik-ai-starter/target/anik-ai-server-exec.jar
+# second terminal: the agent node, which talks to the models
+ANIK_AI_APP_ID=default ANIK_AI_APP_TOKEN=<the same token> \
+  java -jar anik-ai-agent-example/target/anik-ai-agent-example.jar
 ```
+
+The first password is in `data/initial-admin-password.txt`. The file disappears at a start after you changed the password.
 
 ---
 
-## ⚡ Quick Start
+## 🏗️ How it fits together
 
-### Prerequisites
+```
+browser / your app ──HTTP──▶ server (anik-ai-starter) ◀──gRPC + app token──▶ agent node(s) ──▶ model API, MCP servers, tools
+                               │ users, agents, knowledge bases, conversations
+                               ▼
+                             H2 file (default) or MySQL
+```
 
-| Tool | Version | Notes |
+| Module | Content |
+|---|---|
+| `anik-ai-starter` | The server: start class, configuration, database scripts, compiled admin pages |
+| `anik-ai-admin`, `anik-ai-openapi` | API of the admin pages, API for other applications |
+| `anik-ai-features` | Knowledge bases, memory, skills, models, files |
+| `anik-ai-agent`, `anik-ai-agent-example` | Library for agent nodes, and a node ready to start |
+| `anik-ai-persistence`, `anik-ai-commons` | Database and vector stores, shared code |
+
+---
+
+## ⚙️ Settings
+
+All settings are environment variables; the full list is in [`application.yml`](anik-ai-starter/src/main/resources/application.yml).
+
+| Server | Default | |
 |---|---|---|
-| **Java JDK** | 25+ | [Download](https://www.oracle.com/java/technologies/downloads/) |
-| **Maven** | 3.9+ | Bundled with IntelliJ, or install separately |
+| `ANIK_AI_DATA_DIR` | `./data` | Database, files and secret. **Back it up as a whole** |
+| `ANIK_AI_SECRET` | created in the data directory | Signs logins and encrypts the API keys of the models |
+| `ANIK_AI_ADMIN_PASSWORD` | random | Password of `admin`, only for the very first start |
+| `ANIK_AI_ALLOW_REGISTRATION` | `false` | Lets everybody make an account |
+| `ANIK_AI_BOOTSTRAP_APP_ID`, `_APP_TOKEN` | – | Creates an app for the agent node |
+| `ANIK_AI_DB_URL`, `_DRIVER`, `_USER`, `_PASSWORD` | H2 file | MySQL: `jdbc:mysql://host:3306/anik_ai`, `com.mysql.cj.jdbc.Driver` |
+| `ANIK_AI_PORT`, `ANIK_AI_GRPC_PORT` | `8080`, `18888` | |
+| `ANIK_AI_TIMEZONE` | of the computer | For example `Asia/Dhaka` |
 
-> ✅ **No database installation needed!** Anik AI uses an embedded H2 in-memory database that is set up automatically on every start.
+| Agent node | Default | |
+|---|---|---|
+| `ANIK_AI_APP_ID`, `ANIK_AI_APP_TOKEN` | – | The app this node works for |
+| `ANIK_AI_SERVER_HOST`, `ANIK_AI_SERVER_PORT` | `127.0.0.1`, `18888` | gRPC address of the server |
+| `ANIK_AI_AGENT_HOST`, `ANIK_AI_AGENT_PORT` | found, `18889` | Where the server reaches this node |
+| `ANIK_AI_SHELL_ENABLED` | `false` | Lets skills run commands on the node |
+| `ANIK_AI_HTTP_ALLOWED_HOSTS` | – | Hosts in your own network the model may call |
+
+Tables are created at the first start, in H2 and in an empty MySQL database. Databases of older versions get what they lack; make a backup first.
 
 ---
 
-### 1. Clone the repository
+## 🔒 Security
+
+- Server and nodes refuse every gRPC call without the token of an enabled app, and a node only gets the knowledge bases, skills and agents of its own app. The connection itself is **not encrypted**: keep ports 18888 and 18889 in a private network, or put TLS in front.
+- `ANIK_AI_SHELL_ENABLED=true` gives the model a shell with the rights of the node. Everybody who chats with the agent can influence what it runs. Only do this in a container that holds nothing else.
+- Put a reverse proxy with HTTPS in front of the server before others use it.
+
+---
+
+## 🔌 API for other applications
+
+Every app has an id and a token (page *Applications*). It sees the agents that belong to it.
 
 ```bash
-git clone https://github.com/Anik-tB/anik-ai.git
-cd anik-ai
+curl http://localhost:8080/anik-ai/openapi/v1/agents \
+  -H "Anik-Ai-App-Id: default" -H "Anik-Ai-Token: $ANIK_AI_APP_TOKEN"
 ```
 
-### 2. Build the project
-
-Run this once from the project root to compile all modules and package the executable JAR:
-
-```bash
-mvn clean package -DskipTests
-```
-
-This produces the runnable JAR at:
-```
-anik-ai-starter/target/anik-ai-server-exec.jar
-```
-
-### 3. Start the server
-
-```bash
-java -jar anik-ai-starter/target/anik-ai-server-exec.jar
-```
-
-Wait about **20–25 seconds** for the server to fully boot. You will see this in the logs when it is ready:
-
-```
-:: Anik Ai ::
-anik-job server started successfully
-Started AnikAiSpringbootApplication in ~21 seconds
-```
-
-### 4. Open the Admin Dashboard
-
-👉 **[http://localhost:8080/anik-ai/](http://localhost:8080/anik-ai/)**
-
-| Field | Value |
-|---|---|
-| Username | `admin` |
-| Password | `123456` |
+Register a user (`POST /openapi/v1/user/register`), then chat with `POST /openapi/v1/agent/chat` (stream) or `/agent/chat/sync`. The example node shows all calls in Swagger UI at <http://localhost:8081/swagger-ui.html>.
 
 ---
 
-## ⚙️ Configuration
+## 🧪 Tests
 
-All configuration lives in [`anik-ai-starter/src/main/resources/application.yml`](anik-ai-starter/src/main/resources/application.yml).
-
-### Key settings
-
-```yaml
-server:
-  port: 8080                        # Change the HTTP port here
-  servlet:
-    context-path: /anik-ai          # App is served under this path
-
-spring:
-  profiles:
-    active: dev                     # Switch to 'prod' for production
-
-  datasource:
-    url: jdbc:h2:mem:anik_ai        # In-memory H2 (default, no setup needed)
-    # For MySQL, replace with:
-    # driver-class-name: com.mysql.cj.jdbc.Driver
-    # url: jdbc:mysql://localhost:3306/anik_ai
-
-anik-ai:
-  resource:
-    storage-type: LOCAL             # LOCAL or MINIO
-    upload-dir: ./upload/resource   # Local file upload directory
-  memory:
-    short-term:
-      store-type: memory            # 'memory' (fast) or 'db' (persistent)
-```
-
----
-
-## 🗄️ Database
-
-### Default — H2 In-Memory
-
-- **No setup required.** The schema and seed data in [`anik_ai_schema.sql`](anik-ai-starter/src/main/resources/anik_ai_schema.sql) are applied automatically on every startup.
-- ⚠️ Data is **wiped on restart** (in-memory). Ideal for development and testing.
-
-### Switching to MySQL (production / persistent data)
-
-1. Create a MySQL database named `anik_ai`
-2. Run [`docs/sql/anik_ai_schema.sql`](docs/sql/anik_ai_schema.sql) in your MySQL client
-3. Update `application.yml`:
-   ```yaml
-   spring:
-     datasource:
-       driver-class-name: com.mysql.cj.jdbc.Driver
-       url: jdbc:mysql://localhost:3306/anik_ai?useUnicode=true&characterEncoding=utf8
-       username: your_user
-       password: your_password
-     sql:
-       init:
-         mode: never   # Disable auto schema init (you already ran it manually)
-   ```
-4. Rebuild and restart the server
-
----
-
-## 🔌 OpenAPI / REST
-
-The OpenAPI module exposes a standardized REST interface for integrating Anik AI into your own applications.
-
-- **Base URL:** `http://localhost:8080/anik-ai/`
-- **Authentication:** Pass a JWT token via the `Anik-Ai-Auth` header, obtained from the login endpoint.
-
----
-
-## 🛠️ Development Tips
-
-| Topic | Detail |
-|---|---|
-| **Hot rebuild** | `mvn package -DskipTests -pl anik-ai-starter -am` then restart |
-| **Logs** | Configured via [`logback-boot.xml`](anik-ai-starter/src/main/resources/logback-boot.xml) |
-| **gRPC** | Internal gRPC service runs on port `18888` |
-| **File uploads** | Stored under `./upload/` relative to where the JAR is launched |
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Here is how to get started:
-
-1. **Fork** the repository and create a feature branch from `main`
-2. **Make your changes** — ensure the code compiles and tests pass
-3. **Open a Pull Request** with a clear description of what you changed and why
-
-Please follow the existing code style and keep PRs focused on a single concern.
+`mvn test` covers passwords, encryption, tool limits, the gRPC guard, the database setup and the built-in vector store. With `TEST_DB_URL` and `TEST_DB_PASSWORD` the database tests run on an empty MySQL database.
 
 ---
 
 ## 📄 License
 
-Anik AI is open-sourced under the [Apache License 2.0](LICENSE).
-
-When using this project, please note:
-1. Do not remove or modify the source attribution comments in the code.
-2. Must not be used for any illegal purposes or activities that endanger national security.
-
----
-
-<p align="center">Original work by the <a href="https://github.com/aizuda/snail-ai">Snail AI</a> authors</p>
+[Apache License 2.0](LICENSE), like the original. Please keep the [NOTICE](NOTICE) and the author names in the source files.

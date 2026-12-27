@@ -1,5 +1,6 @@
 package com.aianik.anik.ai.openapi.service;
 
+import com.aianik.anik.ai.persistence.security.PasswordHasher;
 import cn.hutool.core.util.StrUtil;
 import com.aianik.anik.ai.admin.enums.RoleEnum;
 import com.aianik.anik.ai.common.execption.AnikAiException;
@@ -16,9 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.security.MessageDigest;
 import java.time.LocalDateTime;
-import java.util.HexFormat;
 import java.util.UUID;
 
 @Slf4j
@@ -26,7 +25,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class OpenApiUserService {
 
-    private static final String PASSWORD_SALT = "anik_ai_2026";
 
     private final OpenApiUserMapper openApiUserMapper;
     private final UserMapper userMapper;
@@ -50,7 +48,7 @@ public class OpenApiUserService {
         UserPO platformUser = new UserPO();
         platformUser.setUsername("openapi:" + appId + ":" + openId);
         platformUser.setRole(RoleEnum.USER.getRoleId());
-        platformUser.setPassword(encryptPassword(UUID.randomUUID().toString()));
+        platformUser.setPassword(PasswordHasher.hash(PasswordHasher.randomPassword()));
         platformUser.setCreateDt(LocalDateTime.now());
         platformUser.setUpdateDt(LocalDateTime.now());
         userMapper.insert(platformUser);
@@ -90,14 +88,4 @@ public class OpenApiUserService {
                 .build();
     }
 
-    private String encryptPassword(String password) {
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            digest.update(PASSWORD_SALT.getBytes());
-            byte[] hash = digest.digest(password.getBytes());
-            return HexFormat.of().formatHex(hash);
-        } catch (Exception e) {
-            throw new AnikAiException("Password encryption failed", e);
-        }
-    }
 }

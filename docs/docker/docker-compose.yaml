@@ -1,3 +1,5 @@
+# Optional: external vector stores and MinIO for development. Not needed for Anik AI itself.
+# The passwords are only for the own computer, so the ports are closed to the network.
 
 name: anik-ai
 
@@ -21,8 +23,8 @@ services:
             ES_JAVA_OPTS: -Xmx1g -Xms1g
             ELASTIC_PASSWORD: AnikAi
         ports:
-            - "9200:9200"
-            - "9300:9300"
+            - "127.0.0.1:9200:9200"
+            - "127.0.0.1:9300:9300"
         volumes:
             - elasticsearch:/usr/share/elasticsearch/
         # Allow processes within the container to lock physical memory without restrictions and prevent memory from being swapped to Swap
@@ -56,8 +58,8 @@ services:
             MINIO_ACCESS_KEY: minioadmin
             MINIO_SECRET_KEY: minioadmin
         ports:
-            - "9001:9001"
-            - "9000:9000"
+            - "127.0.0.1:9001:9001"
+            - "127.0.0.1:9000:9000"
         volumes:
             - minio:/minio_data
         command: minio server /minio_data --console-address ":9001"
@@ -78,8 +80,8 @@ services:
             MINIO_ADDRESS: minio:9000
             MQ_TYPE: woodpecker
         ports:
-            - "19530:19530"
-            - "9091:9091"
+            - "127.0.0.1:19530:19530"
+            - "127.0.0.1:9091:9091"
         volumes:
             - milvus:/var/lib/milvus
         healthcheck:
@@ -99,6 +101,6 @@ services:
         POSTGRES_USER: root
         POSTGRES_PASSWORD: root
       ports:
-        - "15432:5432"
+        - "127.0.0.1:15432:5432"
       volumes:
         - pgvector:/var/lib/postgresql/data

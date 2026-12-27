@@ -199,6 +199,6 @@ A: Confirm that port 17889 is not occupied, you can modify `server.port` in `app
 
 ## More resources
 
-- [Anik AI official document](https://github.com/openanik/anik-ai)
+- [Anik AI official document](https://github.com/aizuda/snail-ai)
 - [OpenAPI Specification](https://swagger.io/specification/)
 - [SSE Standard](https://html.spec.whatwg.org/multipage/server-sent-events.html)

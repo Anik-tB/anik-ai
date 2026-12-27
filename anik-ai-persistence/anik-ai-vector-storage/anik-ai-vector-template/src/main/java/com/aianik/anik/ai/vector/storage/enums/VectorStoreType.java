@@ -10,7 +10,8 @@ public enum VectorStoreType {
     PG_VECTOR("PG_VECTOR"),
     MILVUS("MILVUS"),
     ELASTICSEARCH("ELASTICSEARCH"),
-    MONGO("MONGO");
+    MONGO("MONGO"),
+    BUILT_IN("BUILT_IN");
 
     private final String type;
 }

@@ -50,3 +50,5 @@ nbdist/
 /temp
 .claude
 .vscode
+/data
+.env

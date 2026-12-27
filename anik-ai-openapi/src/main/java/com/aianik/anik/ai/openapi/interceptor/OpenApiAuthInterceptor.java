@@ -1,5 +1,7 @@
 package com.aianik.anik.ai.openapi.interceptor;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import cn.hutool.core.util.StrUtil;
 import com.aianik.anik.ai.common.execption.AnikAiAuthenticationException;
 import com.aianik.anik.ai.openapi.security.OpenApiSessionUtils;
@@ -32,7 +34,7 @@ public class OpenApiAuthInterceptor implements HandlerInterceptor {
     public OpenApiAuthInterceptor(AppMapper appMapper) {
         this.appCache = CacheBuilder.newBuilder()
                 .maximumSize(500)
-                .expireAfterWrite(5, TimeUnit.MINUTES)
+                .expireAfterWrite(10, TimeUnit.SECONDS)
                 .build(new CacheLoader<>() {
                     @Override
                     public AppPO load(String appId) {
@@ -66,7 +68,8 @@ public class OpenApiAuthInterceptor implements HandlerInterceptor {
             throw new AnikAiAuthenticationException("App disabled: {}", appId);
         }
 
-        if (!token.equals(app.getToken())) {
+        if (app.getToken() == null || !MessageDigest.isEqual(
+                token.getBytes(StandardCharsets.UTF_8), app.getToken().getBytes(StandardCharsets.UTF_8))) {
             throw new AnikAiAuthenticationException("Token verification failed");
         }
 

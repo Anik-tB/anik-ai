@@ -4,8 +4,6 @@
 // Protobuf Java Version: 3.25.5
 package com.aianik.anik.ai.common.grpc.auto;
 
-import com.aianik.anik.ai.common.execption.AnikAiException;
-
 /**
  * Protobuf type {@code Metadata}
  */
@@ -22,54 +20,54 @@ private static final long serialVersionUID = 0L;
     uri_ = "";
   }
 
-  @Override
+  @java.lang.Override
   @SuppressWarnings({"unused"})
-  protected Object newInstance(
+  protected java.lang.Object newInstance(
       UnusedPrivateParameter unused) {
     return new Metadata();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor
       getDescriptor() {
-    return AnikAiGrpcService.internal_static_Metadata_descriptor;
+    return com.aianik.anik.ai.common.grpc.auto.AnikAiGrpcService.internal_static_Metadata_descriptor;
   }
 
   @SuppressWarnings({"rawtypes"})
-  @Override
+  @java.lang.Override
   protected com.google.protobuf.MapFieldReflectionAccessor internalGetMapFieldReflection(
       int number) {
     switch (number) {
       case 7:
         return internalGetHeaders();
       default:
-        throw new AnikAiException(
+        throw new RuntimeException(
             "Invalid map field number: " + number);
     }
   }
-  @Override
-  protected FieldAccessorTable
+  @java.lang.Override
+  protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internalGetFieldAccessorTable() {
-    return AnikAiGrpcService.internal_static_Metadata_fieldAccessorTable
+    return com.aianik.anik.ai.common.grpc.auto.AnikAiGrpcService.internal_static_Metadata_fieldAccessorTable
         .ensureFieldAccessorsInitialized(
-            Metadata.class, Builder.class);
+            com.aianik.anik.ai.common.grpc.auto.Metadata.class, com.aianik.anik.ai.common.grpc.auto.Metadata.Builder.class);
   }
 
   public static final int URI_FIELD_NUMBER = 3;
   @SuppressWarnings("serial")
-  private volatile Object uri_ = "";
+  private volatile java.lang.Object uri_ = "";
   /**
    * <code>string uri = 3;</code>
    * @return The uri.
    */
-  @Override
-  public String getUri() {
-    Object ref = uri_;
-    if (ref instanceof String) {
-      return (String) ref;
+  @java.lang.Override
+  public java.lang.String getUri() {
+    java.lang.Object ref = uri_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
     } else {
       com.google.protobuf.ByteString bs = 
           (com.google.protobuf.ByteString) ref;
-      String s = bs.toStringUtf8();
+      java.lang.String s = bs.toStringUtf8();
       uri_ = s;
       return s;
     }
@@ -78,14 +76,14 @@ private static final long serialVersionUID = 0L;
    * <code>string uri = 3;</code>
    * @return The bytes for uri.
    */
-  @Override
+  @java.lang.Override
   public com.google.protobuf.ByteString
       getUriBytes() {
-    Object ref = uri_;
-    if (ref instanceof String) {
+    java.lang.Object ref = uri_;
+    if (ref instanceof java.lang.String) {
       com.google.protobuf.ByteString b = 
           com.google.protobuf.ByteString.copyFromUtf8(
-              (String) ref);
+              (java.lang.String) ref);
       uri_ = b;
       return b;
     } else {
@@ -96,10 +94,10 @@ private static final long serialVersionUID = 0L;
   public static final int HEADERS_FIELD_NUMBER = 7;
   private static final class HeadersDefaultEntryHolder {
     static final com.google.protobuf.MapEntry<
-        String, String> defaultEntry =
+        java.lang.String, java.lang.String> defaultEntry =
             com.google.protobuf.MapEntry
-            .<String, String>newDefaultInstance(
-                AnikAiGrpcService.internal_static_Metadata_HeadersEntry_descriptor,
+            .<java.lang.String, java.lang.String>newDefaultInstance(
+                com.aianik.anik.ai.common.grpc.auto.AnikAiGrpcService.internal_static_Metadata_HeadersEntry_descriptor, 
                 com.google.protobuf.WireFormat.FieldType.STRING,
                 "",
                 com.google.protobuf.WireFormat.FieldType.STRING,
@@ -107,8 +105,8 @@ private static final long serialVersionUID = 0L;
   }
   @SuppressWarnings("serial")
   private com.google.protobuf.MapField<
-      String, String> headers_;
-  private com.google.protobuf.MapField<String, String>
+      java.lang.String, java.lang.String> headers_;
+  private com.google.protobuf.MapField<java.lang.String, java.lang.String>
   internalGetHeaders() {
     if (headers_ == null) {
       return com.google.protobuf.MapField.emptyMapField(
@@ -122,58 +120,58 @@ private static final long serialVersionUID = 0L;
   /**
    * <code>map&lt;string, string&gt; headers = 7;</code>
    */
-  @Override
+  @java.lang.Override
   public boolean containsHeaders(
-      String key) {
+      java.lang.String key) {
     if (key == null) { throw new NullPointerException("map key"); }
     return internalGetHeaders().getMap().containsKey(key);
   }
   /**
    * Use {@link #getHeadersMap()} instead.
    */
-  @Override
-  @Deprecated
-  public java.util.Map<String, String> getHeaders() {
+  @java.lang.Override
+  @java.lang.Deprecated
+  public java.util.Map<java.lang.String, java.lang.String> getHeaders() {
     return getHeadersMap();
   }
   /**
    * <code>map&lt;string, string&gt; headers = 7;</code>
    */
-  @Override
-  public java.util.Map<String, String> getHeadersMap() {
+  @java.lang.Override
+  public java.util.Map<java.lang.String, java.lang.String> getHeadersMap() {
     return internalGetHeaders().getMap();
   }
   /**
    * <code>map&lt;string, string&gt; headers = 7;</code>
    */
-  @Override
+  @java.lang.Override
   public /* nullable */
-String getHeadersOrDefault(
-      String key,
+java.lang.String getHeadersOrDefault(
+      java.lang.String key,
       /* nullable */
-String defaultValue) {
+java.lang.String defaultValue) {
     if (key == null) { throw new NullPointerException("map key"); }
-    java.util.Map<String, String> map =
+    java.util.Map<java.lang.String, java.lang.String> map =
         internalGetHeaders().getMap();
     return map.containsKey(key) ? map.get(key) : defaultValue;
   }
   /**
    * <code>map&lt;string, string&gt; headers = 7;</code>
    */
-  @Override
-  public String getHeadersOrThrow(
-      String key) {
+  @java.lang.Override
+  public java.lang.String getHeadersOrThrow(
+      java.lang.String key) {
     if (key == null) { throw new NullPointerException("map key"); }
-    java.util.Map<String, String> map =
+    java.util.Map<java.lang.String, java.lang.String> map =
         internalGetHeaders().getMap();
     if (!map.containsKey(key)) {
-      throw new IllegalArgumentException();
+      throw new java.lang.IllegalArgumentException();
     }
     return map.get(key);
   }
 
   private byte memoizedIsInitialized = -1;
-  @Override
+  @java.lang.Override
   public final boolean isInitialized() {
     byte isInitialized = memoizedIsInitialized;
     if (isInitialized == 1) return true;
@@ -183,7 +181,7 @@ String defaultValue) {
     return true;
   }
 
-  @Override
+  @java.lang.Override
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
     if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(uri_)) {
@@ -198,7 +196,7 @@ String defaultValue) {
     getUnknownFields().writeTo(output);
   }
 
-  @Override
+  @java.lang.Override
   public int getSerializedSize() {
     int size = memoizedSize;
     if (size != -1) return size;
@@ -207,9 +205,9 @@ String defaultValue) {
     if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(uri_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, uri_);
     }
-    for (java.util.Map.Entry<String, String> entry
+    for (java.util.Map.Entry<java.lang.String, java.lang.String> entry
          : internalGetHeaders().getMap().entrySet()) {
-      com.google.protobuf.MapEntry<String, String>
+      com.google.protobuf.MapEntry<java.lang.String, java.lang.String>
       headers__ = HeadersDefaultEntryHolder.defaultEntry.newBuilderForType()
           .setKey(entry.getKey())
           .setValue(entry.getValue())
@@ -222,15 +220,15 @@ String defaultValue) {
     return size;
   }
 
-  @Override
-  public boolean equals(final Object obj) {
+  @java.lang.Override
+  public boolean equals(final java.lang.Object obj) {
     if (obj == this) {
      return true;
     }
-    if (!(obj instanceof Metadata)) {
+    if (!(obj instanceof com.aianik.anik.ai.common.grpc.auto.Metadata)) {
       return super.equals(obj);
     }
-    Metadata other = (Metadata) obj;
+    com.aianik.anik.ai.common.grpc.auto.Metadata other = (com.aianik.anik.ai.common.grpc.auto.Metadata) obj;
 
     if (!getUri()
         .equals(other.getUri())) return false;
@@ -240,7 +238,7 @@ String defaultValue) {
     return true;
   }
 
-  @Override
+  @java.lang.Override
   public int hashCode() {
     if (memoizedHashCode != 0) {
       return memoizedHashCode;
@@ -258,44 +256,44 @@ String defaultValue) {
     return hash;
   }
 
-  public static Metadata parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata parseFrom(
       java.nio.ByteBuffer data)
       throws com.google.protobuf.InvalidProtocolBufferException {
     return PARSER.parseFrom(data);
   }
-  public static Metadata parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata parseFrom(
       java.nio.ByteBuffer data,
       com.google.protobuf.ExtensionRegistryLite extensionRegistry)
       throws com.google.protobuf.InvalidProtocolBufferException {
     return PARSER.parseFrom(data, extensionRegistry);
   }
-  public static Metadata parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata parseFrom(
       com.google.protobuf.ByteString data)
       throws com.google.protobuf.InvalidProtocolBufferException {
     return PARSER.parseFrom(data);
   }
-  public static Metadata parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata parseFrom(
       com.google.protobuf.ByteString data,
       com.google.protobuf.ExtensionRegistryLite extensionRegistry)
       throws com.google.protobuf.InvalidProtocolBufferException {
     return PARSER.parseFrom(data, extensionRegistry);
   }
-  public static Metadata parseFrom(byte[] data)
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata parseFrom(byte[] data)
       throws com.google.protobuf.InvalidProtocolBufferException {
     return PARSER.parseFrom(data);
   }
-  public static Metadata parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata parseFrom(
       byte[] data,
       com.google.protobuf.ExtensionRegistryLite extensionRegistry)
       throws com.google.protobuf.InvalidProtocolBufferException {
     return PARSER.parseFrom(data, extensionRegistry);
   }
-  public static Metadata parseFrom(java.io.InputStream input)
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata parseFrom(java.io.InputStream input)
       throws java.io.IOException {
     return com.google.protobuf.GeneratedMessageV3
         .parseWithIOException(PARSER, input);
   }
-  public static Metadata parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata parseFrom(
       java.io.InputStream input,
       com.google.protobuf.ExtensionRegistryLite extensionRegistry)
       throws java.io.IOException {
@@ -303,26 +301,26 @@ String defaultValue) {
         .parseWithIOException(PARSER, input, extensionRegistry);
   }
 
-  public static Metadata parseDelimitedFrom(java.io.InputStream input)
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata parseDelimitedFrom(java.io.InputStream input)
       throws java.io.IOException {
     return com.google.protobuf.GeneratedMessageV3
         .parseDelimitedWithIOException(PARSER, input);
   }
 
-  public static Metadata parseDelimitedFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata parseDelimitedFrom(
       java.io.InputStream input,
       com.google.protobuf.ExtensionRegistryLite extensionRegistry)
       throws java.io.IOException {
     return com.google.protobuf.GeneratedMessageV3
         .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
   }
-  public static Metadata parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata parseFrom(
       com.google.protobuf.CodedInputStream input)
       throws java.io.IOException {
     return com.google.protobuf.GeneratedMessageV3
         .parseWithIOException(PARSER, input);
   }
-  public static Metadata parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata parseFrom(
       com.google.protobuf.CodedInputStream input,
       com.google.protobuf.ExtensionRegistryLite extensionRegistry)
       throws java.io.IOException {
@@ -330,23 +328,23 @@ String defaultValue) {
         .parseWithIOException(PARSER, input, extensionRegistry);
   }
 
-  @Override
+  @java.lang.Override
   public Builder newBuilderForType() { return newBuilder(); }
   public static Builder newBuilder() {
     return DEFAULT_INSTANCE.toBuilder();
   }
-  public static Builder newBuilder(Metadata prototype) {
+  public static Builder newBuilder(com.aianik.anik.ai.common.grpc.auto.Metadata prototype) {
     return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
   }
-  @Override
+  @java.lang.Override
   public Builder toBuilder() {
     return this == DEFAULT_INSTANCE
         ? new Builder() : new Builder().mergeFrom(this);
   }
 
-  @Override
+  @java.lang.Override
   protected Builder newBuilderForType(
-      BuilderParent parent) {
+      com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
     Builder builder = new Builder(parent);
     return builder;
   }
@@ -356,10 +354,10 @@ String defaultValue) {
   public static final class Builder extends
       com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
       // @@protoc_insertion_point(builder_implements:Metadata)
-      MetadataOrBuilder {
+      com.aianik.anik.ai.common.grpc.auto.MetadataOrBuilder {
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return AnikAiGrpcService.internal_static_Metadata_descriptor;
+      return com.aianik.anik.ai.common.grpc.auto.AnikAiGrpcService.internal_static_Metadata_descriptor;
     }
 
     @SuppressWarnings({"rawtypes"})
@@ -369,7 +367,7 @@ String defaultValue) {
         case 7:
           return internalGetHeaders();
         default:
-          throw new AnikAiException(
+          throw new RuntimeException(
               "Invalid map field number: " + number);
       }
     }
@@ -380,16 +378,16 @@ String defaultValue) {
         case 7:
           return internalGetMutableHeaders();
         default:
-          throw new AnikAiException(
+          throw new RuntimeException(
               "Invalid map field number: " + number);
       }
     }
-    @Override
-    protected FieldAccessorTable
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return AnikAiGrpcService.internal_static_Metadata_fieldAccessorTable
+      return com.aianik.anik.ai.common.grpc.auto.AnikAiGrpcService.internal_static_Metadata_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              Metadata.class, Builder.class);
+              com.aianik.anik.ai.common.grpc.auto.Metadata.class, com.aianik.anik.ai.common.grpc.auto.Metadata.Builder.class);
     }
 
     // Construct using com.aianik.anik.ai.common.grpc.auto.Metadata.newBuilder()
@@ -398,11 +396,11 @@ String defaultValue) {
     }
 
     private Builder(
-        BuilderParent parent) {
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
       super(parent);
 
     }
-    @Override
+    @java.lang.Override
     public Builder clear() {
       super.clear();
       bitField0_ = 0;
@@ -411,35 +409,35 @@ String defaultValue) {
       return this;
     }
 
-    @Override
+    @java.lang.Override
     public com.google.protobuf.Descriptors.Descriptor
         getDescriptorForType() {
-      return AnikAiGrpcService.internal_static_Metadata_descriptor;
+      return com.aianik.anik.ai.common.grpc.auto.AnikAiGrpcService.internal_static_Metadata_descriptor;
     }
 
-    @Override
-    public Metadata getDefaultInstanceForType() {
-      return Metadata.getDefaultInstance();
+    @java.lang.Override
+    public com.aianik.anik.ai.common.grpc.auto.Metadata getDefaultInstanceForType() {
+      return com.aianik.anik.ai.common.grpc.auto.Metadata.getDefaultInstance();
     }
 
-    @Override
-    public Metadata build() {
-      Metadata result = buildPartial();
+    @java.lang.Override
+    public com.aianik.anik.ai.common.grpc.auto.Metadata build() {
+      com.aianik.anik.ai.common.grpc.auto.Metadata result = buildPartial();
       if (!result.isInitialized()) {
         throw newUninitializedMessageException(result);
       }
       return result;
     }
 
-    @Override
-    public Metadata buildPartial() {
-      Metadata result = new Metadata(this);
+    @java.lang.Override
+    public com.aianik.anik.ai.common.grpc.auto.Metadata buildPartial() {
+      com.aianik.anik.ai.common.grpc.auto.Metadata result = new com.aianik.anik.ai.common.grpc.auto.Metadata(this);
       if (bitField0_ != 0) { buildPartial0(result); }
       onBuilt();
       return result;
     }
 
-    private void buildPartial0(Metadata result) {
+    private void buildPartial0(com.aianik.anik.ai.common.grpc.auto.Metadata result) {
       int from_bitField0_ = bitField0_;
       if (((from_bitField0_ & 0x00000001) != 0)) {
         result.uri_ = uri_;
@@ -450,50 +448,50 @@ String defaultValue) {
       }
     }
 
-    @Override
+    @java.lang.Override
     public Builder clone() {
       return super.clone();
     }
-    @Override
+    @java.lang.Override
     public Builder setField(
         com.google.protobuf.Descriptors.FieldDescriptor field,
-        Object value) {
+        java.lang.Object value) {
       return super.setField(field, value);
     }
-    @Override
+    @java.lang.Override
     public Builder clearField(
         com.google.protobuf.Descriptors.FieldDescriptor field) {
       return super.clearField(field);
     }
-    @Override
+    @java.lang.Override
     public Builder clearOneof(
         com.google.protobuf.Descriptors.OneofDescriptor oneof) {
       return super.clearOneof(oneof);
     }
-    @Override
+    @java.lang.Override
     public Builder setRepeatedField(
         com.google.protobuf.Descriptors.FieldDescriptor field,
-        int index, Object value) {
+        int index, java.lang.Object value) {
       return super.setRepeatedField(field, index, value);
     }
-    @Override
+    @java.lang.Override
     public Builder addRepeatedField(
         com.google.protobuf.Descriptors.FieldDescriptor field,
-        Object value) {
+        java.lang.Object value) {
       return super.addRepeatedField(field, value);
     }
-    @Override
+    @java.lang.Override
     public Builder mergeFrom(com.google.protobuf.Message other) {
-      if (other instanceof Metadata) {
-        return mergeFrom((Metadata)other);
+      if (other instanceof com.aianik.anik.ai.common.grpc.auto.Metadata) {
+        return mergeFrom((com.aianik.anik.ai.common.grpc.auto.Metadata)other);
       } else {
         super.mergeFrom(other);
         return this;
       }
     }
 
-    public Builder mergeFrom(Metadata other) {
-      if (other == Metadata.getDefaultInstance()) return this;
+    public Builder mergeFrom(com.aianik.anik.ai.common.grpc.auto.Metadata other) {
+      if (other == com.aianik.anik.ai.common.grpc.auto.Metadata.getDefaultInstance()) return this;
       if (!other.getUri().isEmpty()) {
         uri_ = other.uri_;
         bitField0_ |= 0x00000001;
@@ -507,18 +505,18 @@ String defaultValue) {
       return this;
     }
 
-    @Override
+    @java.lang.Override
     public final boolean isInitialized() {
       return true;
     }
 
-    @Override
+    @java.lang.Override
     public Builder mergeFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       if (extensionRegistry == null) {
-        throw new NullPointerException();
+        throw new java.lang.NullPointerException();
       }
       try {
         boolean done = false;
@@ -534,7 +532,7 @@ String defaultValue) {
               break;
             } // case 26
             case 58: {
-              com.google.protobuf.MapEntry<String, String>
+              com.google.protobuf.MapEntry<java.lang.String, java.lang.String>
               headers__ = input.readMessage(
                   HeadersDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
               internalGetMutableHeaders().getMutableMap().put(
@@ -559,21 +557,21 @@ String defaultValue) {
     }
     private int bitField0_;
 
-    private Object uri_ = "";
+    private java.lang.Object uri_ = "";
     /**
      * <code>string uri = 3;</code>
      * @return The uri.
      */
-    public String getUri() {
-      Object ref = uri_;
-      if (!(ref instanceof String)) {
+    public java.lang.String getUri() {
+      java.lang.Object ref = uri_;
+      if (!(ref instanceof java.lang.String)) {
         com.google.protobuf.ByteString bs =
             (com.google.protobuf.ByteString) ref;
-        String s = bs.toStringUtf8();
+        java.lang.String s = bs.toStringUtf8();
         uri_ = s;
         return s;
       } else {
-        return (String) ref;
+        return (java.lang.String) ref;
       }
     }
     /**
@@ -582,11 +580,11 @@ String defaultValue) {
      */
     public com.google.protobuf.ByteString
         getUriBytes() {
-      Object ref = uri_;
+      java.lang.Object ref = uri_;
       if (ref instanceof String) {
         com.google.protobuf.ByteString b = 
             com.google.protobuf.ByteString.copyFromUtf8(
-                (String) ref);
+                (java.lang.String) ref);
         uri_ = b;
         return b;
       } else {
@@ -599,7 +597,7 @@ String defaultValue) {
      * @return This builder for chaining.
      */
     public Builder setUri(
-        String value) {
+        java.lang.String value) {
       if (value == null) { throw new NullPointerException(); }
       uri_ = value;
       bitField0_ |= 0x00000001;
@@ -632,8 +630,8 @@ String defaultValue) {
     }
 
     private com.google.protobuf.MapField<
-        String, String> headers_;
-    private com.google.protobuf.MapField<String, String>
+        java.lang.String, java.lang.String> headers_;
+    private com.google.protobuf.MapField<java.lang.String, java.lang.String>
         internalGetHeaders() {
       if (headers_ == null) {
         return com.google.protobuf.MapField.emptyMapField(
@@ -641,7 +639,7 @@ String defaultValue) {
       }
       return headers_;
     }
-    private com.google.protobuf.MapField<String, String>
+    private com.google.protobuf.MapField<java.lang.String, java.lang.String>
         internalGetMutableHeaders() {
       if (headers_ == null) {
         headers_ = com.google.protobuf.MapField.newMapField(
@@ -660,52 +658,52 @@ String defaultValue) {
     /**
      * <code>map&lt;string, string&gt; headers = 7;</code>
      */
-    @Override
+    @java.lang.Override
     public boolean containsHeaders(
-        String key) {
+        java.lang.String key) {
       if (key == null) { throw new NullPointerException("map key"); }
       return internalGetHeaders().getMap().containsKey(key);
     }
     /**
      * Use {@link #getHeadersMap()} instead.
      */
-    @Override
-    @Deprecated
-    public java.util.Map<String, String> getHeaders() {
+    @java.lang.Override
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, java.lang.String> getHeaders() {
       return getHeadersMap();
     }
     /**
      * <code>map&lt;string, string&gt; headers = 7;</code>
      */
-    @Override
-    public java.util.Map<String, String> getHeadersMap() {
+    @java.lang.Override
+    public java.util.Map<java.lang.String, java.lang.String> getHeadersMap() {
       return internalGetHeaders().getMap();
     }
     /**
      * <code>map&lt;string, string&gt; headers = 7;</code>
      */
-    @Override
+    @java.lang.Override
     public /* nullable */
-String getHeadersOrDefault(
-        String key,
+java.lang.String getHeadersOrDefault(
+        java.lang.String key,
         /* nullable */
-String defaultValue) {
+java.lang.String defaultValue) {
       if (key == null) { throw new NullPointerException("map key"); }
-      java.util.Map<String, String> map =
+      java.util.Map<java.lang.String, java.lang.String> map =
           internalGetHeaders().getMap();
       return map.containsKey(key) ? map.get(key) : defaultValue;
     }
     /**
      * <code>map&lt;string, string&gt; headers = 7;</code>
      */
-    @Override
-    public String getHeadersOrThrow(
-        String key) {
+    @java.lang.Override
+    public java.lang.String getHeadersOrThrow(
+        java.lang.String key) {
       if (key == null) { throw new NullPointerException("map key"); }
-      java.util.Map<String, String> map =
+      java.util.Map<java.lang.String, java.lang.String> map =
           internalGetHeaders().getMap();
       if (!map.containsKey(key)) {
-        throw new IllegalArgumentException();
+        throw new java.lang.IllegalArgumentException();
       }
       return map.get(key);
     }
@@ -719,7 +717,7 @@ String defaultValue) {
      * <code>map&lt;string, string&gt; headers = 7;</code>
      */
     public Builder removeHeaders(
-        String key) {
+        java.lang.String key) {
       if (key == null) { throw new NullPointerException("map key"); }
       internalGetMutableHeaders().getMutableMap()
           .remove(key);
@@ -728,8 +726,8 @@ String defaultValue) {
     /**
      * Use alternate mutation accessors instead.
      */
-    @Deprecated
-    public java.util.Map<String, String>
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, java.lang.String>
         getMutableHeaders() {
       bitField0_ |= 0x00000002;
       return internalGetMutableHeaders().getMutableMap();
@@ -738,8 +736,8 @@ String defaultValue) {
      * <code>map&lt;string, string&gt; headers = 7;</code>
      */
     public Builder putHeaders(
-        String key,
-        String value) {
+        java.lang.String key,
+        java.lang.String value) {
       if (key == null) { throw new NullPointerException("map key"); }
       if (value == null) { throw new NullPointerException("map value"); }
       internalGetMutableHeaders().getMutableMap()
@@ -751,19 +749,19 @@ String defaultValue) {
      * <code>map&lt;string, string&gt; headers = 7;</code>
      */
     public Builder putAllHeaders(
-        java.util.Map<String, String> values) {
+        java.util.Map<java.lang.String, java.lang.String> values) {
       internalGetMutableHeaders().getMutableMap()
           .putAll(values);
       bitField0_ |= 0x00000002;
       return this;
     }
-    @Override
+    @java.lang.Override
     public final Builder setUnknownFields(
         final com.google.protobuf.UnknownFieldSet unknownFields) {
       return super.setUnknownFields(unknownFields);
     }
 
-    @Override
+    @java.lang.Override
     public final Builder mergeUnknownFields(
         final com.google.protobuf.UnknownFieldSet unknownFields) {
       return super.mergeUnknownFields(unknownFields);
@@ -774,18 +772,18 @@ String defaultValue) {
   }
 
   // @@protoc_insertion_point(class_scope:Metadata)
-  private static final Metadata DEFAULT_INSTANCE;
+  private static final com.aianik.anik.ai.common.grpc.auto.Metadata DEFAULT_INSTANCE;
   static {
-    DEFAULT_INSTANCE = new Metadata();
+    DEFAULT_INSTANCE = new com.aianik.anik.ai.common.grpc.auto.Metadata();
   }
 
-  public static Metadata getDefaultInstance() {
+  public static com.aianik.anik.ai.common.grpc.auto.Metadata getDefaultInstance() {
     return DEFAULT_INSTANCE;
   }
 
   private static final com.google.protobuf.Parser<Metadata>
       PARSER = new com.google.protobuf.AbstractParser<Metadata>() {
-    @Override
+    @java.lang.Override
     public Metadata parsePartialFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -809,13 +807,13 @@ String defaultValue) {
     return PARSER;
   }
 
-  @Override
+  @java.lang.Override
   public com.google.protobuf.Parser<Metadata> getParserForType() {
     return PARSER;
   }
 
-  @Override
-  public Metadata getDefaultInstanceForType() {
+  @java.lang.Override
+  public com.aianik.anik.ai.common.grpc.auto.Metadata getDefaultInstanceForType() {
     return DEFAULT_INSTANCE;
   }
 

@@ -5,117 +5,122 @@ import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Runs commands for skills. The command gets neither the environment of this process (it holds tokens
+ * and keys) nor a working directory outside of the skill directory, and is ended at the time limit.
+ * This is no sandbox: the command still has the rights of the user this process runs as.
+ *
+ * @author opensnail
+ */
 @Slf4j
 public class ShellTool {
 
-    private final String workingDirectory;
+    private static final Set<String> SAFE_ENVIRONMENT = Set.of(
+            "PATH", "LANG", "LC_ALL", "TZ", "TMPDIR", "TEMP", "TMP", "SystemRoot", "PATHEXT", "ComSpec");
+    private static final int MAX_LINE = 4000;
+
+    private final Path root;
     private final long commandTimeout;
     private final int maxOutputLines;
 
     public ShellTool(String workingDirectory, long commandTimeout, int maxOutputLines) {
-        this.workingDirectory = workingDirectory;
+        this.root = Path.of(workingDirectory).toAbsolutePath().normalize();
         this.commandTimeout = commandTimeout;
         this.maxOutputLines = maxOutputLines;
     }
 
-    @Tool(name = "shell", description = "Execute a shell command. Can be used to run scripts in the skill directory, view files, install dependencies, etc. "
-            + "Ensure the working directory is correct before use. Supports chained commands (&& or ;).")
+    @Tool(name = "shell", description = "Execute a shell command. Can be used to run scripts in the skill directory and view files. "
+            + "Supports chained commands (&& or ;).")
     public String execute(
             @ToolParam(description = "The shell command to execute") String command,
-            @ToolParam(description = "Working directory (optional, defaults to skill directory)", required = false) String workDir) {
-        log.info("shell:{}", command);
-
-        if (command == null || command.trim().isEmpty()) {
+            @ToolParam(description = "Working directory inside the skill directory (optional)", required = false) String workDir) {
+        if (command == null || command.isBlank()) {
             return "Error: command cannot be empty";
         }
-
+        log.info("shell: {}", command);
+        Process process = null;
         try {
-            // Determine working directory
-            String effectiveWorkDir = (workDir != null && !workDir.trim().isEmpty())
-                    ? workDir : workingDirectory;
-            Path workPath = Paths.get(effectiveWorkDir);
-            if (!Files.exists(workPath) || !Files.isDirectory(workPath)) {
-                return "Error: Working directory does not exist: " + effectiveWorkDir;
+            Files.createDirectories(root);
+            Path directory = workDir == null || workDir.isBlank() ? root : root.resolve(workDir.trim()).normalize();
+            if (!Files.isDirectory(directory) || !directory.toRealPath().startsWith(root.toRealPath())) {
+                return "Error: the working directory has to be inside of " + root;
             }
+            boolean windows = System.getProperty("os.name", "").toLowerCase().contains("win");
+            ProcessBuilder builder = windows
+                    ? new ProcessBuilder("cmd", "/c", command) : new ProcessBuilder("/bin/sh", "-c", command);
+            Map<String, String> environment = builder.environment();
+            environment.keySet().removeIf(name -> !SAFE_ENVIRONMENT.contains(name));
+            environment.put("HOME", root.toString());
+            process = builder.directory(directory.toFile()).redirectErrorStream(true).start();
+            process.getOutputStream().close();
 
-            //Detect operation system and build commands
-            String[] shellCommand = getShellCommand(command);
+            Output output = new Output();
+            Process running = process;
+            Thread reader = Thread.ofVirtual().start(() -> output.read(running));
+            if (!process.waitFor(commandTimeout, TimeUnit.MILLISECONDS)) {
+                stop(process);
+                reader.join(1000);
+                return output.text() + "\n\nError: stopped after " + commandTimeout / 1000.0 + " seconds";
+            }
+            // a program left running in the background can keep the output open
+            reader.join(1000);
+            String text = output.text();
+            return process.exitValue() == 0 ? text : text + "\n\nExit code: " + process.exitValue();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return "Error: interrupted";
+        } catch (Exception e) {
+            log.warn("Shell command failed", e);
+            return "Error: " + e.getMessage();
+        } finally {
+            if (process != null) {
+                stop(process);
+            }
+        }
+    }
 
-            ProcessBuilder pb = new ProcessBuilder(shellCommand);
-            pb.directory(workPath.toFile());
-            pb.redirectErrorStream(true);
+    private static void stop(Process process) {
+        process.descendants().forEach(ProcessHandle::destroyForcibly);
+        process.destroyForcibly();
+    }
 
-            Process process = pb.start();
+    private final class Output {
+        private final StringBuilder text = new StringBuilder();
+        private int lines;
 
-            // Read output
-            StringBuilder output = new StringBuilder();
-            int lineCount = 0;
-            boolean truncated = false;
-
+        void read(Process process) {
             try (BufferedReader reader = new BufferedReader(
                     new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
                 String line;
                 while ((line = reader.readLine()) != null) {
-                    lineCount++;
-                    if (lineCount <= maxOutputLines) {
-                        if (output.length() > 0) {
-                            output.append("\n");
-                        }
-                        output.append(line);
-                    } else {
-                        truncated = true;
-                    }
+                    add(line);
                 }
+            } catch (IOException ignored) {
+                // the process was ended
             }
-
-            // Wait for the process to end and kill it if it times out.
-            boolean finished = process.waitFor(commandTimeout, TimeUnit.MILLISECONDS);
-            if (!finished) {
-                process.destroyForcibly();
-                return "Error: Command execution timed out (" + (commandTimeout / 1000) + "Second)";
-            }
-
-            int exitCode = process.exitValue();
-
-            // Build results
-            StringBuilder result = new StringBuilder();
-            if (output.length() == 0) {
-                result.append("<No output>");
-            } else {
-                result.append(output);
-            }
-
-            if (truncated) {
-                result.append("\n\n... The output has been truncated before displaying ")
-                        .append(maxOutputLines).append(" row (common ")
-                        .append(lineCount).append(" OK)");
-            }
-
-            if (exitCode != 0) {
-                result.append("\n\nExit code: ").append(exitCode);
-            }
-
-            return result.toString();
-
-        } catch (Exception e) {
-            log.error("Shell command execution failed: {}", command, e);
-            return "Error: " + e.getMessage();
         }
-    }
 
-    private String[] getShellCommand(String command) {
-        String os = System.getProperty("os.name", "").toLowerCase();
-        if (os.contains("win")) {
-            return new String[]{"cmd", "/c", command};
-        } else {
-            return new String[]{"/bin/sh", "-c", command};
+        private synchronized void add(String line) {
+            if (++lines <= maxOutputLines) {
+                text.append(line, 0, Math.min(line.length(), MAX_LINE)).append('\n');
+            }
+        }
+
+        synchronized String text() {
+            if (lines == 0) {
+                return "<No output>";
+            }
+            return text.toString().stripTrailing()
+                    + (lines > maxOutputLines ? "\n\n... only the first " + maxOutputLines + " of " + lines + " lines" : "");
         }
     }
 }

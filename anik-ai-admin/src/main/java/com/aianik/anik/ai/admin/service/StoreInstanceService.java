@@ -40,6 +40,7 @@ public class StoreInstanceService {
 
     private static final Set<Integer> VECTOR_TYPES = Set.of(
             StoreInstanceTypeEnum.PG_VECTOR.getType(),
+            StoreInstanceTypeEnum.BUILT_IN.getType(),
             StoreInstanceTypeEnum.MILVUS.getType(),
             StoreInstanceTypeEnum.ELASTICSEARCH.getType());
     private static final Set<Integer> SEARCH_TYPES = Set.of(StoreInstanceTypeEnum.ELASTICSEARCH.getType());

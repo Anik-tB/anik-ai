@@ -1,6 +1,6 @@
 -- ============================================================
 -- Anik AI MySQL full table creation script (CREATE only, no ALTER)
---Use: mysql -u user -p database < anik_ai_schema.sql
+-- Use: mysql -u user -p database < anik_ai_schema.sql
 -- ============================================================
 
 -- ============================================================
@@ -90,16 +90,13 @@ CREATE TABLE anik_ai_user
     totals         INT,
     username       VARCHAR(255),
     email          VARCHAR(64),
-    password       VARCHAR(64) NOT NULL,
+    password       VARCHAR(255) NOT NULL,
     create_dt      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     update_dt      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     UNIQUE KEY uk_username (username)
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4;
 
-INSERT INTO anik_ai_user (id, role, username, email, password, create_dt, update_dt)
-VALUES (1, 2, 'admin', '',  '8a739c44d0d0d134fda754cace8c06a63f0d9df431238efba4972329f5ec8346',
-        '2026-02-11 13:56:48.210429', '2026-02-11 13:56:48.210429');
 
 -- ============================================
 -- 1. AI model provider list
@@ -193,10 +190,10 @@ VALUES ('OpenAI', 'openai', 'OpenAI official model (GPT-4, GPT-3.5, etc.)', 1),
        ('Google Gemini', 'gemini', 'Google Gemini model', 1);
 
 -- ============================================
---agent related table
+-- agent related table
 -- ============================================
 
---agent master table
+-- agent master table
 CREATE TABLE IF NOT EXISTS anik_ai_agent
 (
     id                      BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -229,7 +226,7 @@ CREATE TABLE IF NOT EXISTS anik_ai_agent
 CREATE INDEX idx_agent_creator ON anik_ai_agent (creator_id);
 CREATE INDEX idx_agent_featured ON anik_ai_agent (is_featured);
 
---agent dialogue table
+-- agent dialogue table
 CREATE TABLE IF NOT EXISTS anik_ai_agent_conversation
 (
     id              BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -247,7 +244,7 @@ CREATE TABLE IF NOT EXISTS anik_ai_agent_conversation
 CREATE INDEX idx_agent_conv_agent ON anik_ai_agent_conversation (agent_id);
 CREATE INDEX idx_agent_conv_user ON anik_ai_agent_conversation (user_id);
 
---agent conversation message record table
+-- agent conversation message record table
 CREATE TABLE IF NOT EXISTS anik_ai_agent_conversation_record
 (
     id              BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -266,7 +263,7 @@ CREATE TABLE IF NOT EXISTS anik_ai_agent_conversation_record
 
 CREATE INDEX idx_agent_rec_conv ON anik_ai_agent_conversation_record (conversation_id);
 
---agent usage statistics table
+-- agent usage statistics table
 CREATE TABLE IF NOT EXISTS anik_ai_agent_usage_stat
 (
     id                 BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -288,10 +285,10 @@ CREATE INDEX idx_usage_agent ON anik_ai_agent_usage_stat (agent_id);
 CREATE INDEX idx_usage_date ON anik_ai_agent_usage_stat (stat_date);
 
 -- ============================================
---MCP service management
+-- MCP service management
 -- ============================================
 
---MCP service configuration table
+-- MCP service configuration table
 CREATE TABLE IF NOT EXISTS anik_ai_mcp_server
 (
     id               BIGINT        NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -319,7 +316,7 @@ CREATE TABLE IF NOT EXISTS anik_ai_mcp_server
 CREATE INDEX idx_mcp_server_creator ON anik_ai_mcp_server (creator_id);
 CREATE INDEX idx_mcp_server_status ON anik_ai_mcp_server (status);
 
---Agent and MCP service association table (many-to-many)
+-- Agent and MCP service association table (many-to-many)
 CREATE TABLE IF NOT EXISTS anik_ai_agent_mcp_server
 (
     id            BIGINT    NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -334,7 +331,7 @@ CREATE TABLE IF NOT EXISTS anik_ai_agent_mcp_server
 CREATE INDEX idx_agent_mcp_agent ON anik_ai_agent_mcp_server (agent_id);
 CREATE INDEX idx_agent_mcp_server ON anik_ai_agent_mcp_server (mcp_server_id);
 
---Agent subscribed by user (many-to-many)
+-- Agent subscribed by user (many-to-many)
 CREATE TABLE IF NOT EXISTS anik_ai_user_agent
 (
     id         BIGINT    NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -349,10 +346,10 @@ CREATE TABLE IF NOT EXISTS anik_ai_user_agent
 CREATE INDEX idx_user_agent_user ON anik_ai_user_agent (user_id);
 
 -- ============================================
---Skill Skill package management
+-- Skill Skill package management
 -- ============================================
 
---Skill Skill package table
+-- Skill Skill package table
 CREATE TABLE IF NOT EXISTS anik_ai_skill
 (
     id            BIGINT        NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -391,7 +388,7 @@ CREATE TABLE IF NOT EXISTS anik_ai_skill_file
     DEFAULT CHARSET = utf8mb4
     COLLATE = utf8mb4_unicode_ci COMMENT = 'Skill support file content table';
 
---Agent and Skill association table (many-to-many)
+-- Agent and Skill association table (many-to-many)
 CREATE TABLE IF NOT EXISTS anik_ai_agent_skill
 (
     id         BIGINT    NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -426,11 +423,11 @@ CREATE INDEX idx_store_instance_category ON anik_ai_store_instance (category);
 CREATE INDEX idx_store_instance_type ON anik_ai_store_instance (type);
 
 -- ============================================================
---Memory system (configuration/main table/history/summary/statistics/extraction progress)
+-- Memory system (configuration/main table/history/summary/statistics/extraction progress)
 -- Dependency: anik_ai_store_instance (conversation_memory foreign key)
 -- ============================================================
 
---client application
+-- client application
 -- ----------------------------
 CREATE TABLE IF NOT EXISTS anik_ai_app
 (
@@ -449,7 +446,7 @@ CREATE TABLE IF NOT EXISTS anik_ai_app
   COLLATE = utf8mb4_unicode_ci COMMENT = 'client application';
 
 -- ----------------------------
---AI client instance node
+-- AI client instance node
 -- ----------------------------
 CREATE TABLE IF NOT EXISTS anik_ai_client_node
 (
@@ -471,7 +468,7 @@ CREATE TABLE IF NOT EXISTS anik_ai_client_node
   DEFAULT CHARSET = utf8mb4
   COLLATE = utf8mb4_unicode_ci COMMENT = 'AI client instance node';
 
---OpenAPI external user mapping table
+-- OpenAPI external user mapping table
 CREATE TABLE anik_ai_openapi_user
 (
     id               BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -490,7 +487,7 @@ CREATE TABLE anik_ai_openapi_user
   COMMENT='OpenAPI external user mapping table';
 
 -- ----------------------------
---Universal resource storage
+-- Universal resource storage
 -- ----------------------------
 CREATE TABLE IF NOT EXISTS anik_ai_resource
 (
@@ -512,3 +509,19 @@ CREATE TABLE IF NOT EXISTS anik_ai_resource
     ) ENGINE = InnoDB
     DEFAULT CHARSET = utf8mb4
     COLLATE = utf8mb4_unicode_ci COMMENT = 'Universal resource storage';
+
+-- Built-in vector store
+CREATE TABLE IF NOT EXISTS anik_ai_vector
+(
+    id         BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    index_name VARCHAR(64)  NOT NULL COMMENT 'For example rag_12',
+    doc_id     VARCHAR(128) NOT NULL,
+    content    MEDIUMTEXT,
+    metadata   TEXT,
+    dimension  INT          NOT NULL,
+    embedding  MEDIUMBLOB   NOT NULL COMMENT 'Normalized float32 values, big endian',
+    create_dt  TIMESTAMP    DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_vector_doc (index_name, doc_id)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci COMMENT = 'Built-in vector store';

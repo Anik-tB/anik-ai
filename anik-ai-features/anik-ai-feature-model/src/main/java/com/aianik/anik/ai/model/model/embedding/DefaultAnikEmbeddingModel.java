@@ -49,7 +49,7 @@ public class DefaultAnikEmbeddingModel extends AbstractModel implements AnikEmbe
 
     @Override
     public AnikEmbeddingResponse embedBatch(EmbeddingBatchModelDTO dto) throws ModelCallException {
-        log.info("Embedding batch texts with model config: {}", dto.texts());
+        log.debug("Embedding {} texts", dto.texts().size());
         return embedBatch(dto.texts(), dto.dimensions());
     }
 

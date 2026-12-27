@@ -1,5 +1,6 @@
 package com.aianik.anik.ai.features.skill.handle;
 
+import com.aianik.anik.ai.persistence.security.AppScope;
 import com.aianik.anik.ai.common.dto.agent.SkillContentRequest;
 import com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiResult;
 import com.aianik.anik.ai.common.grpc.constant.UriConstants;
@@ -28,6 +29,7 @@ import java.util.Map;
 public class SkillContentCallbackHandler implements GrpcRequestHandler {
 
     private final SkillMapper skillMapper;
+    private final AppScope appScope;
     private final SkillFileMapper skillFileMapper;
 
     @Override
@@ -41,6 +43,9 @@ public class SkillContentCallbackHandler implements GrpcRequestHandler {
             SkillContentRequest req = JsonUtil.parseObject(request.getBody(), SkillContentRequest.class);
             if (req == null || req.getSkillId() == null) {
                 return buildError("skillId is required");
+            }
+            if (!appScope.hasSkill(request.getAppId(), req.getSkillId())) {
+                return buildError("This app has no access to the skill");
             }
 
             SkillPO skill = skillMapper.selectById(req.getSkillId());

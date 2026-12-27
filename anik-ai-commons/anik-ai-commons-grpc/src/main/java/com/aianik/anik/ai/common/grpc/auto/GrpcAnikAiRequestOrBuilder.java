@@ -23,17 +23,17 @@ public interface GrpcAnikAiRequestOrBuilder extends
    * <code>.Metadata metadata = 2;</code>
    * @return The metadata.
    */
-  Metadata getMetadata();
+  com.aianik.anik.ai.common.grpc.auto.Metadata getMetadata();
   /**
    * <code>.Metadata metadata = 2;</code>
    */
-  MetadataOrBuilder getMetadataOrBuilder();
+  com.aianik.anik.ai.common.grpc.auto.MetadataOrBuilder getMetadataOrBuilder();
 
   /**
    * <code>string body = 3;</code>
    * @return The body.
    */
-  String getBody();
+  java.lang.String getBody();
   /**
    * <code>string body = 3;</code>
    * @return The bytes for body.

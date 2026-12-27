@@ -36,6 +36,30 @@ public class AnikAiAgentProperties {
      */
     private ServerConfig server = new ServerConfig();
 
+    /**
+     * What the model may do on this node
+     */
+    private ToolConfig tools = new ToolConfig();
+
+    @Data
+    public static class ToolConfig {
+
+        /**
+         * Lets the model run shell commands with the rights of this process. Everybody who can chat with
+         * an agent that has skills can influence those commands: only switch it on inside a container.
+         */
+        private boolean shellEnabled = false;
+
+        private long shellTimeout = 60_000;
+
+        private long httpTimeout = 30_000;
+
+        /**
+         * Hosts in the own network the model may call, for example erp.internal
+         */
+        private java.util.List<String> httpAllowedHosts = new java.util.ArrayList<>();
+    }
+
     @Data
     public static class ServerConfig {
         /**

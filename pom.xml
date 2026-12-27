@@ -8,7 +8,7 @@
     <version>${revision}</version>
     <name>anik-ai</name>
     <description>anik-ai</description>
-    <url>https://gitee.com/aianik/anik-ai</url>
+    <url>https://github.com/Anik-tB/anik-ai</url>
     <artifactId>anik-ai</artifactId>
     <packaging>pom</packaging>
 
@@ -20,6 +20,7 @@
         <module>anik-ai-admin</module>
         <module>anik-ai-openapi</module>
         <module>anik-ai-starter</module>
+        <module>anik-ai-agent-example</module>
     </modules>
 
     <properties>
@@ -28,7 +29,6 @@
         <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <revision>0.0.2</revision>
-        <skipTests>true</skipTests>
         <spring-boot.version>4.0.1</spring-boot.version>
         <spring-ai.version>2.0.0-M4</spring-ai.version>
         <hutool.version>5.8.38</hutool.version>
@@ -319,6 +319,8 @@
                     <source>${java.version}</source>
                     <target>${java.version}</target>
                     <encoding>${project.build.sourceEncoding}</encoding>
+                    <!-- the model sees the parameter names of tools -->
+                    <parameters>true</parameters>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>
@@ -374,16 +376,15 @@
     </licenses>
 
     <scm>
-        <url>https://gitee.com/aianik/anik-ai</url>
-        <connection>https://gitee.com/aianik/anik-ai</connection>
-        <developerConnection>https://gitee.com/aianik/</developerConnection>
+        <url>https://github.com/Anik-tB/anik-ai</url>
+        <connection>https://github.com/Anik-tB/anik-ai</connection>
+        <developerConnection>https://github.com/Anik-tB/anik-ai</developerConnection>
     </scm>
 
     <developers>
         <developer>
-            <name>openanik</name>
-            <email>anikjob@openanik.com</email>
-            <url>https://gitee.com/openanik</url>
+            <name>opensnail (authors of Snail AI)</name>
+            <url>https://github.com/aizuda/snail-ai</url>
         </developer>
     </developers>
 

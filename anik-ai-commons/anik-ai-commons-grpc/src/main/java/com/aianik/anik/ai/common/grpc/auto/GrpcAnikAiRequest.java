@@ -6,7 +6,8 @@ package com.aianik.anik.ai.common.grpc.auto;
 
 /**
  * <pre>
- * Unified request envelope
+ * Envelope of every request. After a change run (protoc 3.25.5):
+ * protoc -I src/main/proto --java_out=src/main/java src/main/proto/anik_ai_grpc_service.proto
  * </pre>
  *
  * Protobuf type {@code GrpcAnikAiRequest}
@@ -24,24 +25,24 @@ private static final long serialVersionUID = 0L;
     body_ = "";
   }
 
-  @Override
+  @java.lang.Override
   @SuppressWarnings({"unused"})
-  protected Object newInstance(
+  protected java.lang.Object newInstance(
       UnusedPrivateParameter unused) {
     return new GrpcAnikAiRequest();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor
       getDescriptor() {
-    return AnikAiGrpcService.internal_static_GrpcAnikAiRequest_descriptor;
+    return com.aianik.anik.ai.common.grpc.auto.AnikAiGrpcService.internal_static_GrpcAnikAiRequest_descriptor;
   }
 
-  @Override
-  protected FieldAccessorTable
+  @java.lang.Override
+  protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internalGetFieldAccessorTable() {
-    return AnikAiGrpcService.internal_static_GrpcAnikAiRequest_fieldAccessorTable
+    return com.aianik.anik.ai.common.grpc.auto.AnikAiGrpcService.internal_static_GrpcAnikAiRequest_fieldAccessorTable
         .ensureFieldAccessorsInitialized(
-            GrpcAnikAiRequest.class, Builder.class);
+            com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest.class, com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest.Builder.class);
   }
 
   private int bitField0_;
@@ -51,18 +52,18 @@ private static final long serialVersionUID = 0L;
    * <code>int64 reqId = 1;</code>
    * @return The reqId.
    */
-  @Override
+  @java.lang.Override
   public long getReqId() {
     return reqId_;
   }
 
   public static final int METADATA_FIELD_NUMBER = 2;
-  private Metadata metadata_;
+  private com.aianik.anik.ai.common.grpc.auto.Metadata metadata_;
   /**
    * <code>.Metadata metadata = 2;</code>
    * @return Whether the metadata field is set.
    */
-  @Override
+  @java.lang.Override
   public boolean hasMetadata() {
     return ((bitField0_ & 0x00000001) != 0);
   }
@@ -70,34 +71,34 @@ private static final long serialVersionUID = 0L;
    * <code>.Metadata metadata = 2;</code>
    * @return The metadata.
    */
-  @Override
-  public Metadata getMetadata() {
-    return metadata_ == null ? Metadata.getDefaultInstance() : metadata_;
+  @java.lang.Override
+  public com.aianik.anik.ai.common.grpc.auto.Metadata getMetadata() {
+    return metadata_ == null ? com.aianik.anik.ai.common.grpc.auto.Metadata.getDefaultInstance() : metadata_;
   }
   /**
    * <code>.Metadata metadata = 2;</code>
    */
-  @Override
-  public MetadataOrBuilder getMetadataOrBuilder() {
-    return metadata_ == null ? Metadata.getDefaultInstance() : metadata_;
+  @java.lang.Override
+  public com.aianik.anik.ai.common.grpc.auto.MetadataOrBuilder getMetadataOrBuilder() {
+    return metadata_ == null ? com.aianik.anik.ai.common.grpc.auto.Metadata.getDefaultInstance() : metadata_;
   }
 
   public static final int BODY_FIELD_NUMBER = 3;
   @SuppressWarnings("serial")
-  private volatile Object body_ = "";
+  private volatile java.lang.Object body_ = "";
   /**
    * <code>string body = 3;</code>
    * @return The body.
    */
-  @Override
-  public String getBody() {
-    Object ref = body_;
-    if (ref instanceof String) {
-      return (String) ref;
+  @java.lang.Override
+  public java.lang.String getBody() {
+    java.lang.Object ref = body_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
     } else {
       com.google.protobuf.ByteString bs = 
           (com.google.protobuf.ByteString) ref;
-      String s = bs.toStringUtf8();
+      java.lang.String s = bs.toStringUtf8();
       body_ = s;
       return s;
     }
@@ -106,14 +107,14 @@ private static final long serialVersionUID = 0L;
    * <code>string body = 3;</code>
    * @return The bytes for body.
    */
-  @Override
+  @java.lang.Override
   public com.google.protobuf.ByteString
       getBodyBytes() {
-    Object ref = body_;
-    if (ref instanceof String) {
+    java.lang.Object ref = body_;
+    if (ref instanceof java.lang.String) {
       com.google.protobuf.ByteString b = 
           com.google.protobuf.ByteString.copyFromUtf8(
-              (String) ref);
+              (java.lang.String) ref);
       body_ = b;
       return b;
     } else {
@@ -122,7 +123,7 @@ private static final long serialVersionUID = 0L;
   }
 
   private byte memoizedIsInitialized = -1;
-  @Override
+  @java.lang.Override
   public final boolean isInitialized() {
     byte isInitialized = memoizedIsInitialized;
     if (isInitialized == 1) return true;
@@ -132,7 +133,7 @@ private static final long serialVersionUID = 0L;
     return true;
   }
 
-  @Override
+  @java.lang.Override
   public void writeTo(com.google.protobuf.CodedOutputStream output)
                       throws java.io.IOException {
     if (reqId_ != 0L) {
@@ -147,7 +148,7 @@ private static final long serialVersionUID = 0L;
     getUnknownFields().writeTo(output);
   }
 
-  @Override
+  @java.lang.Override
   public int getSerializedSize() {
     int size = memoizedSize;
     if (size != -1) return size;
@@ -169,15 +170,15 @@ private static final long serialVersionUID = 0L;
     return size;
   }
 
-  @Override
-  public boolean equals(final Object obj) {
+  @java.lang.Override
+  public boolean equals(final java.lang.Object obj) {
     if (obj == this) {
      return true;
     }
-    if (!(obj instanceof GrpcAnikAiRequest)) {
+    if (!(obj instanceof com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest)) {
       return super.equals(obj);
     }
-    GrpcAnikAiRequest other = (GrpcAnikAiRequest) obj;
+    com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest other = (com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest) obj;
 
     if (getReqId()
         != other.getReqId()) return false;
@@ -192,7 +193,7 @@ private static final long serialVersionUID = 0L;
     return true;
   }
 
-  @Override
+  @java.lang.Override
   public int hashCode() {
     if (memoizedHashCode != 0) {
       return memoizedHashCode;
@@ -213,44 +214,44 @@ private static final long serialVersionUID = 0L;
     return hash;
   }
 
-  public static GrpcAnikAiRequest parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest parseFrom(
       java.nio.ByteBuffer data)
       throws com.google.protobuf.InvalidProtocolBufferException {
     return PARSER.parseFrom(data);
   }
-  public static GrpcAnikAiRequest parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest parseFrom(
       java.nio.ByteBuffer data,
       com.google.protobuf.ExtensionRegistryLite extensionRegistry)
       throws com.google.protobuf.InvalidProtocolBufferException {
     return PARSER.parseFrom(data, extensionRegistry);
   }
-  public static GrpcAnikAiRequest parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest parseFrom(
       com.google.protobuf.ByteString data)
       throws com.google.protobuf.InvalidProtocolBufferException {
     return PARSER.parseFrom(data);
   }
-  public static GrpcAnikAiRequest parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest parseFrom(
       com.google.protobuf.ByteString data,
       com.google.protobuf.ExtensionRegistryLite extensionRegistry)
       throws com.google.protobuf.InvalidProtocolBufferException {
     return PARSER.parseFrom(data, extensionRegistry);
   }
-  public static GrpcAnikAiRequest parseFrom(byte[] data)
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest parseFrom(byte[] data)
       throws com.google.protobuf.InvalidProtocolBufferException {
     return PARSER.parseFrom(data);
   }
-  public static GrpcAnikAiRequest parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest parseFrom(
       byte[] data,
       com.google.protobuf.ExtensionRegistryLite extensionRegistry)
       throws com.google.protobuf.InvalidProtocolBufferException {
     return PARSER.parseFrom(data, extensionRegistry);
   }
-  public static GrpcAnikAiRequest parseFrom(java.io.InputStream input)
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest parseFrom(java.io.InputStream input)
       throws java.io.IOException {
     return com.google.protobuf.GeneratedMessageV3
         .parseWithIOException(PARSER, input);
   }
-  public static GrpcAnikAiRequest parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest parseFrom(
       java.io.InputStream input,
       com.google.protobuf.ExtensionRegistryLite extensionRegistry)
       throws java.io.IOException {
@@ -258,26 +259,26 @@ private static final long serialVersionUID = 0L;
         .parseWithIOException(PARSER, input, extensionRegistry);
   }
 
-  public static GrpcAnikAiRequest parseDelimitedFrom(java.io.InputStream input)
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest parseDelimitedFrom(java.io.InputStream input)
       throws java.io.IOException {
     return com.google.protobuf.GeneratedMessageV3
         .parseDelimitedWithIOException(PARSER, input);
   }
 
-  public static GrpcAnikAiRequest parseDelimitedFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest parseDelimitedFrom(
       java.io.InputStream input,
       com.google.protobuf.ExtensionRegistryLite extensionRegistry)
       throws java.io.IOException {
     return com.google.protobuf.GeneratedMessageV3
         .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
   }
-  public static GrpcAnikAiRequest parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest parseFrom(
       com.google.protobuf.CodedInputStream input)
       throws java.io.IOException {
     return com.google.protobuf.GeneratedMessageV3
         .parseWithIOException(PARSER, input);
   }
-  public static GrpcAnikAiRequest parseFrom(
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest parseFrom(
       com.google.protobuf.CodedInputStream input,
       com.google.protobuf.ExtensionRegistryLite extensionRegistry)
       throws java.io.IOException {
@@ -285,29 +286,30 @@ private static final long serialVersionUID = 0L;
         .parseWithIOException(PARSER, input, extensionRegistry);
   }
 
-  @Override
+  @java.lang.Override
   public Builder newBuilderForType() { return newBuilder(); }
   public static Builder newBuilder() {
     return DEFAULT_INSTANCE.toBuilder();
   }
-  public static Builder newBuilder(GrpcAnikAiRequest prototype) {
+  public static Builder newBuilder(com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest prototype) {
     return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
   }
-  @Override
+  @java.lang.Override
   public Builder toBuilder() {
     return this == DEFAULT_INSTANCE
         ? new Builder() : new Builder().mergeFrom(this);
   }
 
-  @Override
+  @java.lang.Override
   protected Builder newBuilderForType(
-      BuilderParent parent) {
+      com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
     Builder builder = new Builder(parent);
     return builder;
   }
   /**
    * <pre>
-   * Unified request envelope
+   * Envelope of every request. After a change run (protoc 3.25.5):
+   * protoc -I src/main/proto --java_out=src/main/java src/main/proto/anik_ai_grpc_service.proto
    * </pre>
    *
    * Protobuf type {@code GrpcAnikAiRequest}
@@ -315,18 +317,18 @@ private static final long serialVersionUID = 0L;
   public static final class Builder extends
       com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
       // @@protoc_insertion_point(builder_implements:GrpcAnikAiRequest)
-      GrpcAnikAiRequestOrBuilder {
+      com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequestOrBuilder {
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return AnikAiGrpcService.internal_static_GrpcAnikAiRequest_descriptor;
+      return com.aianik.anik.ai.common.grpc.auto.AnikAiGrpcService.internal_static_GrpcAnikAiRequest_descriptor;
     }
 
-    @Override
-    protected FieldAccessorTable
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return AnikAiGrpcService.internal_static_GrpcAnikAiRequest_fieldAccessorTable
+      return com.aianik.anik.ai.common.grpc.auto.AnikAiGrpcService.internal_static_GrpcAnikAiRequest_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              GrpcAnikAiRequest.class, Builder.class);
+              com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest.class, com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest.Builder.class);
     }
 
     // Construct using com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest.newBuilder()
@@ -335,7 +337,7 @@ private static final long serialVersionUID = 0L;
     }
 
     private Builder(
-        BuilderParent parent) {
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
       super(parent);
       maybeForceBuilderInitialization();
     }
@@ -345,7 +347,7 @@ private static final long serialVersionUID = 0L;
         getMetadataFieldBuilder();
       }
     }
-    @Override
+    @java.lang.Override
     public Builder clear() {
       super.clear();
       bitField0_ = 0;
@@ -359,35 +361,35 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
-    @Override
+    @java.lang.Override
     public com.google.protobuf.Descriptors.Descriptor
         getDescriptorForType() {
-      return AnikAiGrpcService.internal_static_GrpcAnikAiRequest_descriptor;
+      return com.aianik.anik.ai.common.grpc.auto.AnikAiGrpcService.internal_static_GrpcAnikAiRequest_descriptor;
     }
 
-    @Override
-    public GrpcAnikAiRequest getDefaultInstanceForType() {
-      return GrpcAnikAiRequest.getDefaultInstance();
+    @java.lang.Override
+    public com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest getDefaultInstanceForType() {
+      return com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest.getDefaultInstance();
     }
 
-    @Override
-    public GrpcAnikAiRequest build() {
-      GrpcAnikAiRequest result = buildPartial();
+    @java.lang.Override
+    public com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest build() {
+      com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest result = buildPartial();
       if (!result.isInitialized()) {
         throw newUninitializedMessageException(result);
       }
       return result;
     }
 
-    @Override
-    public GrpcAnikAiRequest buildPartial() {
-      GrpcAnikAiRequest result = new GrpcAnikAiRequest(this);
+    @java.lang.Override
+    public com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest buildPartial() {
+      com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest result = new com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest(this);
       if (bitField0_ != 0) { buildPartial0(result); }
       onBuilt();
       return result;
     }
 
-    private void buildPartial0(GrpcAnikAiRequest result) {
+    private void buildPartial0(com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest result) {
       int from_bitField0_ = bitField0_;
       if (((from_bitField0_ & 0x00000001) != 0)) {
         result.reqId_ = reqId_;
@@ -405,50 +407,50 @@ private static final long serialVersionUID = 0L;
       result.bitField0_ |= to_bitField0_;
     }
 
-    @Override
+    @java.lang.Override
     public Builder clone() {
       return super.clone();
     }
-    @Override
+    @java.lang.Override
     public Builder setField(
         com.google.protobuf.Descriptors.FieldDescriptor field,
-        Object value) {
+        java.lang.Object value) {
       return super.setField(field, value);
     }
-    @Override
+    @java.lang.Override
     public Builder clearField(
         com.google.protobuf.Descriptors.FieldDescriptor field) {
       return super.clearField(field);
     }
-    @Override
+    @java.lang.Override
     public Builder clearOneof(
         com.google.protobuf.Descriptors.OneofDescriptor oneof) {
       return super.clearOneof(oneof);
     }
-    @Override
+    @java.lang.Override
     public Builder setRepeatedField(
         com.google.protobuf.Descriptors.FieldDescriptor field,
-        int index, Object value) {
+        int index, java.lang.Object value) {
       return super.setRepeatedField(field, index, value);
     }
-    @Override
+    @java.lang.Override
     public Builder addRepeatedField(
         com.google.protobuf.Descriptors.FieldDescriptor field,
-        Object value) {
+        java.lang.Object value) {
       return super.addRepeatedField(field, value);
     }
-    @Override
+    @java.lang.Override
     public Builder mergeFrom(com.google.protobuf.Message other) {
-      if (other instanceof GrpcAnikAiRequest) {
-        return mergeFrom((GrpcAnikAiRequest)other);
+      if (other instanceof com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest) {
+        return mergeFrom((com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest)other);
       } else {
         super.mergeFrom(other);
         return this;
       }
     }
 
-    public Builder mergeFrom(GrpcAnikAiRequest other) {
-      if (other == GrpcAnikAiRequest.getDefaultInstance()) return this;
+    public Builder mergeFrom(com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest other) {
+      if (other == com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest.getDefaultInstance()) return this;
       if (other.getReqId() != 0L) {
         setReqId(other.getReqId());
       }
@@ -465,18 +467,18 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
-    @Override
+    @java.lang.Override
     public final boolean isInitialized() {
       return true;
     }
 
-    @Override
+    @java.lang.Override
     public Builder mergeFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       if (extensionRegistry == null) {
-        throw new NullPointerException();
+        throw new java.lang.NullPointerException();
       }
       try {
         boolean done = false;
@@ -525,7 +527,7 @@ private static final long serialVersionUID = 0L;
      * <code>int64 reqId = 1;</code>
      * @return The reqId.
      */
-    @Override
+    @java.lang.Override
     public long getReqId() {
       return reqId_;
     }
@@ -552,9 +554,9 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
-    private Metadata metadata_;
+    private com.aianik.anik.ai.common.grpc.auto.Metadata metadata_;
     private com.google.protobuf.SingleFieldBuilderV3<
-        Metadata, Metadata.Builder, MetadataOrBuilder> metadataBuilder_;
+        com.aianik.anik.ai.common.grpc.auto.Metadata, com.aianik.anik.ai.common.grpc.auto.Metadata.Builder, com.aianik.anik.ai.common.grpc.auto.MetadataOrBuilder> metadataBuilder_;
     /**
      * <code>.Metadata metadata = 2;</code>
      * @return Whether the metadata field is set.
@@ -566,9 +568,9 @@ private static final long serialVersionUID = 0L;
      * <code>.Metadata metadata = 2;</code>
      * @return The metadata.
      */
-    public Metadata getMetadata() {
+    public com.aianik.anik.ai.common.grpc.auto.Metadata getMetadata() {
       if (metadataBuilder_ == null) {
-        return metadata_ == null ? Metadata.getDefaultInstance() : metadata_;
+        return metadata_ == null ? com.aianik.anik.ai.common.grpc.auto.Metadata.getDefaultInstance() : metadata_;
       } else {
         return metadataBuilder_.getMessage();
       }
@@ -576,7 +578,7 @@ private static final long serialVersionUID = 0L;
     /**
      * <code>.Metadata metadata = 2;</code>
      */
-    public Builder setMetadata(Metadata value) {
+    public Builder setMetadata(com.aianik.anik.ai.common.grpc.auto.Metadata value) {
       if (metadataBuilder_ == null) {
         if (value == null) {
           throw new NullPointerException();
@@ -593,7 +595,7 @@ private static final long serialVersionUID = 0L;
      * <code>.Metadata metadata = 2;</code>
      */
     public Builder setMetadata(
-        Metadata.Builder builderForValue) {
+        com.aianik.anik.ai.common.grpc.auto.Metadata.Builder builderForValue) {
       if (metadataBuilder_ == null) {
         metadata_ = builderForValue.build();
       } else {
@@ -606,11 +608,11 @@ private static final long serialVersionUID = 0L;
     /**
      * <code>.Metadata metadata = 2;</code>
      */
-    public Builder mergeMetadata(Metadata value) {
+    public Builder mergeMetadata(com.aianik.anik.ai.common.grpc.auto.Metadata value) {
       if (metadataBuilder_ == null) {
         if (((bitField0_ & 0x00000002) != 0) &&
           metadata_ != null &&
-          metadata_ != Metadata.getDefaultInstance()) {
+          metadata_ != com.aianik.anik.ai.common.grpc.auto.Metadata.getDefaultInstance()) {
           getMetadataBuilder().mergeFrom(value);
         } else {
           metadata_ = value;
@@ -640,7 +642,7 @@ private static final long serialVersionUID = 0L;
     /**
      * <code>.Metadata metadata = 2;</code>
      */
-    public Metadata.Builder getMetadataBuilder() {
+    public com.aianik.anik.ai.common.grpc.auto.Metadata.Builder getMetadataBuilder() {
       bitField0_ |= 0x00000002;
       onChanged();
       return getMetadataFieldBuilder().getBuilder();
@@ -648,23 +650,23 @@ private static final long serialVersionUID = 0L;
     /**
      * <code>.Metadata metadata = 2;</code>
      */
-    public MetadataOrBuilder getMetadataOrBuilder() {
+    public com.aianik.anik.ai.common.grpc.auto.MetadataOrBuilder getMetadataOrBuilder() {
       if (metadataBuilder_ != null) {
         return metadataBuilder_.getMessageOrBuilder();
       } else {
         return metadata_ == null ?
-            Metadata.getDefaultInstance() : metadata_;
+            com.aianik.anik.ai.common.grpc.auto.Metadata.getDefaultInstance() : metadata_;
       }
     }
     /**
      * <code>.Metadata metadata = 2;</code>
      */
     private com.google.protobuf.SingleFieldBuilderV3<
-        Metadata, Metadata.Builder, MetadataOrBuilder>
+        com.aianik.anik.ai.common.grpc.auto.Metadata, com.aianik.anik.ai.common.grpc.auto.Metadata.Builder, com.aianik.anik.ai.common.grpc.auto.MetadataOrBuilder> 
         getMetadataFieldBuilder() {
       if (metadataBuilder_ == null) {
         metadataBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
-            Metadata, Metadata.Builder, MetadataOrBuilder>(
+            com.aianik.anik.ai.common.grpc.auto.Metadata, com.aianik.anik.ai.common.grpc.auto.Metadata.Builder, com.aianik.anik.ai.common.grpc.auto.MetadataOrBuilder>(
                 getMetadata(),
                 getParentForChildren(),
                 isClean());
@@ -673,21 +675,21 @@ private static final long serialVersionUID = 0L;
       return metadataBuilder_;
     }
 
-    private Object body_ = "";
+    private java.lang.Object body_ = "";
     /**
      * <code>string body = 3;</code>
      * @return The body.
      */
-    public String getBody() {
-      Object ref = body_;
-      if (!(ref instanceof String)) {
+    public java.lang.String getBody() {
+      java.lang.Object ref = body_;
+      if (!(ref instanceof java.lang.String)) {
         com.google.protobuf.ByteString bs =
             (com.google.protobuf.ByteString) ref;
-        String s = bs.toStringUtf8();
+        java.lang.String s = bs.toStringUtf8();
         body_ = s;
         return s;
       } else {
-        return (String) ref;
+        return (java.lang.String) ref;
       }
     }
     /**
@@ -696,11 +698,11 @@ private static final long serialVersionUID = 0L;
      */
     public com.google.protobuf.ByteString
         getBodyBytes() {
-      Object ref = body_;
+      java.lang.Object ref = body_;
       if (ref instanceof String) {
         com.google.protobuf.ByteString b = 
             com.google.protobuf.ByteString.copyFromUtf8(
-                (String) ref);
+                (java.lang.String) ref);
         body_ = b;
         return b;
       } else {
@@ -713,7 +715,7 @@ private static final long serialVersionUID = 0L;
      * @return This builder for chaining.
      */
     public Builder setBody(
-        String value) {
+        java.lang.String value) {
       if (value == null) { throw new NullPointerException(); }
       body_ = value;
       bitField0_ |= 0x00000004;
@@ -744,13 +746,13 @@ private static final long serialVersionUID = 0L;
       onChanged();
       return this;
     }
-    @Override
+    @java.lang.Override
     public final Builder setUnknownFields(
         final com.google.protobuf.UnknownFieldSet unknownFields) {
       return super.setUnknownFields(unknownFields);
     }
 
-    @Override
+    @java.lang.Override
     public final Builder mergeUnknownFields(
         final com.google.protobuf.UnknownFieldSet unknownFields) {
       return super.mergeUnknownFields(unknownFields);
@@ -761,18 +763,18 @@ private static final long serialVersionUID = 0L;
   }
 
   // @@protoc_insertion_point(class_scope:GrpcAnikAiRequest)
-  private static final GrpcAnikAiRequest DEFAULT_INSTANCE;
+  private static final com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest DEFAULT_INSTANCE;
   static {
-    DEFAULT_INSTANCE = new GrpcAnikAiRequest();
+    DEFAULT_INSTANCE = new com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest();
   }
 
-  public static GrpcAnikAiRequest getDefaultInstance() {
+  public static com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest getDefaultInstance() {
     return DEFAULT_INSTANCE;
   }
 
   private static final com.google.protobuf.Parser<GrpcAnikAiRequest>
       PARSER = new com.google.protobuf.AbstractParser<GrpcAnikAiRequest>() {
-    @Override
+    @java.lang.Override
     public GrpcAnikAiRequest parsePartialFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
@@ -796,13 +798,13 @@ private static final long serialVersionUID = 0L;
     return PARSER;
   }
 
-  @Override
+  @java.lang.Override
   public com.google.protobuf.Parser<GrpcAnikAiRequest> getParserForType() {
     return PARSER;
   }
 
-  @Override
-  public GrpcAnikAiRequest getDefaultInstanceForType() {
+  @java.lang.Override
+  public com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiRequest getDefaultInstanceForType() {
     return DEFAULT_INSTANCE;
   }
 

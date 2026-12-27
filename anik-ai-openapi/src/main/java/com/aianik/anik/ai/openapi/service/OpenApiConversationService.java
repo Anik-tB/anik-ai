@@ -1,5 +1,6 @@
 package com.aianik.anik.ai.openapi.service;
 
+import com.aianik.anik.ai.memory.store.ShortTermMemoryStore;
 import com.aianik.anik.ai.admin.vo.PageResult;
 import com.aianik.anik.ai.common.openapi.dto.OpenApiConversationIdentityRequest;
 import com.aianik.anik.ai.common.openapi.dto.OpenApiConversationQueryRequest;
@@ -35,6 +36,8 @@ public class OpenApiConversationService {
     private final AgentConversationMapper conversationMapper;
     private final AgentConversationRecordMapper conversationRecordMapper;
     private final OpenApiUserResolver openApiUserResolver;
+    private final OpenApiAgentService openApiAgentService;
+    private final ShortTermMemoryStore shortTermMemoryStore;
 
     public PageResult<List<OpenApiConversationVO>> listConversations(OpenApiConversationQueryRequest request) {
         Long userId = resolveUserId(request.getOpenId());
@@ -49,6 +52,7 @@ public class OpenApiConversationService {
     }
 
     public OpenApiConversationVO createConversation(OpenApiCreateConversationRequest request) {
+        openApiAgentService.requireOwn(request.getAgentId());
         Long userId = resolveUserId(request.getOpenId());
 
         AgentConversationPO po = AgentConversationPO.builder()
@@ -66,12 +70,15 @@ public class OpenApiConversationService {
     public void deleteConversation(OpenApiConversationIdentityRequest request) {
         Long userId = resolveUserId(request.getOpenId());
 
-        conversationMapper.delete(
+        int deleted = conversationMapper.delete(
                 new LambdaQueryWrapper<AgentConversationPO>()
                         .eq(AgentConversationPO::getAgentId, request.getAgentId())
                         .eq(AgentConversationPO::getConversationId, request.getConversationId())
                         .eq(AgentConversationPO::getUserId, userId));
 
+        if (deleted > 0) {
+            shortTermMemoryStore.evict(request.getConversationId());
+        }
         conversationRecordMapper.delete(
                 new LambdaQueryWrapper<AgentConversationRecordPO>()
                         .eq(AgentConversationRecordPO::getAgentId, request.getAgentId())

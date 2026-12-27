@@ -1,12 +1,12 @@
 package com.aianik.anik.ai.admin.service;
 
+import com.aianik.anik.ai.persistence.security.PasswordHasher;
+import org.springframework.beans.factory.annotation.Value;
 import cn.hutool.core.util.StrUtil;
 import com.aianik.anik.ai.persistence.admin.mapper.UserMapper;
 import com.aianik.anik.ai.admin.vo.PageResult;
-import com.aianik.anik.ai.admin.dto.AudienceDTO;
 import com.aianik.anik.ai.admin.enums.RoleEnum;
 import com.aianik.anik.ai.persistence.admin.po.UserPO;
-import com.aianik.anik.ai.admin.vo.AuthorizeRequestVO;
 import com.aianik.anik.ai.admin.vo.ChangePasswordRequestVO;
 import com.aianik.anik.ai.admin.vo.LoginRequestVO;
 import com.aianik.anik.ai.admin.vo.LoginResponseVO;
@@ -16,18 +16,12 @@ import com.aianik.anik.ai.admin.vo.UserQueryVO;
 import com.aianik.anik.ai.admin.vo.UserUpdateRequestVO;
 import com.aianik.anik.ai.persistence.security.UserSessionUtils;
 import com.aianik.anik.ai.common.execption.AnikAiCommonException;
-import com.aianik.anik.ai.common.util.JsonUtil;
-import com.auth0.jwt.JWT;
-import com.auth0.jwt.algorithms.Algorithm;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.PageDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
@@ -45,50 +39,15 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 @Slf4j
 public class UserService {
+    private static final int MIN_PASSWORD = 8;
+
     private final UserMapper userMapper;
+    private final LoginTokens loginTokens;
+    private final LoginLimiter loginLimiter;
+
+    @Value("${anik-ai.security.allow-registration:false}")
+    private boolean allowRegistration;
     
-    private static final String PASSWORD_SALT = "anik_ai_2026";
-
-    /**
-     * Generate random string (for JWT signing key)
-     */
-    private String generateCode(int length) {
-        String chars = "0123456789qwertyuiopasdfghjklzxcvbnmQWERTYUIOPLKJHGFDSAZXCVBNM";
-        StringBuilder sb = new StringBuilder();
-        Random random = new Random();
-        for (int i = 0; i < length; i++) {
-            sb.append(chars.charAt(random.nextInt(chars.length())));
-        }
-        return sb.toString();
-    }
-
-    /**
-     * Encrypted password (SHA-256)
-     */
-    private String encryptPassword(String password) {
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hash = digest.digest((password + PASSWORD_SALT).getBytes(StandardCharsets.UTF_8));
-            StringBuilder hexString = new StringBuilder();
-            for (byte b : hash) {
-                String hex = Integer.toHexString(0xff & b);
-                if (hex.length() == 1) {
-                    hexString.append('0');
-                }
-                hexString.append(hex);
-            }
-            return hexString.toString();
-        } catch (NoSuchAlgorithmException e) {
-            throw new AnikAiCommonException("Password encryption failed");
-        }
-    }
-
-    /**
-     * Verify password
-     */
-    private boolean verifyPassword(String rawPassword, String encryptedPassword) {
-        return encryptPassword(rawPassword).equals(encryptedPassword);
-    }
 
     /**
      * Create user (administrator)
@@ -102,8 +61,8 @@ public class UserService {
             throw new AnikAiCommonException("Password cannot be empty");
         }
 
-        if (requestVO.getPassword().length() < 6) {
-            throw new AnikAiCommonException("The password length cannot be less than 6 characters");
+        if (requestVO.getPassword().length() < MIN_PASSWORD) {
+            throw new AnikAiCommonException("The password length cannot be less than " + MIN_PASSWORD + " characters");
         }
 
         if (requestVO.getRole() == null) {
@@ -142,7 +101,7 @@ public class UserService {
         if (StrUtil.isNotBlank(requestVO.getEmail())) {
             userPO.setEmail(requestVO.getEmail());
         }
-        userPO.setPassword(encryptPassword(requestVO.getPassword()));
+        userPO.setPassword(PasswordHasher.hash(requestVO.getPassword()));
         userMapper.insert(userPO);
         
         log.info("The administrator successfully created a new user: username={}, role={}", requestVO.getUsername(), requestVO.getRole());
@@ -152,6 +111,9 @@ public class UserService {
      * user registration
      */
     public void register(LoginRequestVO requestVO) {
+        if (!allowRegistration) {
+            throw new AnikAiCommonException("Registration is switched off. Please ask an administrator for an account.");
+        }
         if (StrUtil.isBlank(requestVO.getUsername())) {
             throw new AnikAiCommonException("Account cannot be empty");
         }
@@ -160,8 +122,8 @@ public class UserService {
             throw new AnikAiCommonException("Password cannot be empty");
         }
 
-        if (requestVO.getPassword().length() < 6) {
-            throw new AnikAiCommonException("The password length cannot be less than 6 characters");
+        if (requestVO.getPassword().length() < MIN_PASSWORD) {
+            throw new AnikAiCommonException("The password length cannot be less than " + MIN_PASSWORD + " characters");
         }
 
         //Check if username already exists (email/login name, any duplicate will not register)
@@ -181,7 +143,7 @@ public class UserService {
         userPO.setRole(RoleEnum.USER.getRoleId());
         userPO.setUsername(requestVO.getUsername());
         userPO.setEmail(requestVO.getUsername());
-        userPO.setPassword(encryptPassword(requestVO.getPassword()));
+        userPO.setPassword(PasswordHasher.hash(requestVO.getPassword()));
         userMapper.insert(userPO);
         
         log.info("New user registration successful: {}", requestVO.getUsername());
@@ -190,7 +152,8 @@ public class UserService {
     /**
      * user login (account password)
      */
-    public LoginResponseVO login(LoginRequestVO requestVO) {
+    public LoginResponseVO login(LoginRequestVO requestVO, String address) {
+        loginLimiter.check(requestVO.getUsername(), address);
         if (StrUtil.isBlank(requestVO.getUsername())) {
             throw new AnikAiCommonException("Account cannot be empty");
         }
@@ -204,36 +167,25 @@ public class UserService {
             new LambdaQueryWrapper<UserPO>().eq(UserPO::getUsername, requestVO.getUsername())
         );
         
-        if (Objects.isNull(userPO)) {
+        if (userPO == null || !PasswordHasher.matches(requestVO.getPassword(), userPO.getPassword())) {
+            loginLimiter.failed(requestVO.getUsername(), address);
             throw new AnikAiCommonException("Incorrect account or password");
         }
-
-        // Verify password
-        if (!verifyPassword(requestVO.getPassword(), userPO.getPassword())) {
-            throw new AnikAiCommonException("Incorrect account or password");
+        loginLimiter.succeeded(requestVO.getUsername(), address);
+        if (PasswordHasher.isOld(userPO.getPassword())) {
+            userPO.setPassword(PasswordHasher.hash(requestVO.getPassword()));
+            userMapper.updateById(userPO);
         }
 
         // Generate token (use authorization code as JWT signing key)
-        AudienceDTO audienceDTO = new AudienceDTO();
-        audienceDTO.setUsername(userPO.getUsername());
-        
+                
         LoginResponseVO loginResponseVO = new LoginResponseVO();
         loginResponseVO.setUsername(userPO.getUsername());
-        loginResponseVO.setToken(getToken(audienceDTO, userPO.getPassword()));
+        loginResponseVO.setToken(loginTokens.create(userPO));
 
 
         log.info("User login successful: {}", requestVO.getUsername());
         return loginResponseVO;
-    }
-
-    /**
-     * Generate Token (valid for 24 hours)
-     */
-    private String getToken(AudienceDTO audienceDTO, String pwd) {
-        return JWT.create()
-                .withExpiresAt(new Date(System.currentTimeMillis() + TimeUnit.DAYS.toMillis(7)))
-                .withAudience(JsonUtil.toJsonString(audienceDTO))
-                .sign(Algorithm.HMAC256(pwd));
     }
 
     /**
@@ -286,29 +238,6 @@ public class UserService {
     }
 
     /**
-     * Authorized user (administrator)
-     */
-    public void authorizeUser(AuthorizeRequestVO requestVO) {
-        String account = StrUtil.trim(requestVO.getEmail());
-        UserPO userPO = userMapper.selectOne(
-            new LambdaQueryWrapper<UserPO>().eq(UserPO::getEmail, account)
-        );
-        if (Objects.isNull(userPO)) {
-            userPO = userMapper.selectOne(
-                new LambdaQueryWrapper<UserPO>().eq(UserPO::getUsername, account)
-            );
-        }
-
-        if (Objects.isNull(userPO)) {
-            throw new AnikAiCommonException("User does not exist");
-        }
-
-        userMapper.updateById(userPO);
-        
-        log.info("Authorized user successfully: {}, quota: {}, number of days: {}", requestVO.getEmail(), requestVO.getTotals(), requestVO.getDays());
-    }
-
-    /**
      * renewUser info (administrator) - unified renew interface
      */
     public void updateUser(Long id, UserUpdateRequestVO requestVO) {
@@ -338,14 +267,15 @@ public class UserService {
         }
         
         //4. renew role
+        keepOneAdmin(userPO, requestVO.getRole());
         userPO.setRole(requestVO.getRole());
         
         //5. If a password is provided, renew the password
         if (StrUtil.isNotBlank(requestVO.getPassword())) {
-            if (requestVO.getPassword().length() < 6) {
-                throw new AnikAiCommonException("The password length cannot be less than 6 characters");
+            if (requestVO.getPassword().length() < MIN_PASSWORD) {
+                throw new AnikAiCommonException("The password length cannot be less than " + MIN_PASSWORD + " characters");
             }
-            userPO.setPassword(encryptPassword(requestVO.getPassword()));
+            userPO.setPassword(PasswordHasher.hash(requestVO.getPassword()));
         }
         
         //6. saverenew
@@ -367,6 +297,7 @@ public class UserService {
             throw new AnikAiCommonException("User does not exist");
         }
 
+        keepOneAdmin(userPO, role);
         userPO.setRole(role);
         userMapper.updateById(userPO);
         
@@ -377,8 +308,11 @@ public class UserService {
      * User can change password by himself (need to verify old password)
      */
     public void changePassword(ChangePasswordRequestVO request) {
+        if (StrUtil.length(request.getNewPassword()) < MIN_PASSWORD) {
+            throw new AnikAiCommonException("The password length cannot be less than " + MIN_PASSWORD + " characters");
+        }
         UserPO currentUser = UserSessionUtils.currentUserSession();
-        if (!verifyPassword(request.getOldPassword(), currentUser.getPassword())) {
+        if (!PasswordHasher.matches(request.getOldPassword(), currentUser.getPassword())) {
             throw new AnikAiCommonException("The old password is incorrect");
         }
         if (request.getOldPassword().equals(request.getNewPassword())) {
@@ -386,7 +320,7 @@ public class UserService {
         }
         UserPO update = new UserPO();
         update.setId(currentUser.getId());
-        update.setPassword(encryptPassword(request.getNewPassword()));
+        update.setPassword(PasswordHasher.hash(request.getNewPassword()));
         userMapper.updateById(update);
         log.info("User changed password successfully: id={}, username={}", currentUser.getId(), currentUser.getUsername());
     }
@@ -399,8 +333,8 @@ public class UserService {
             throw new AnikAiCommonException("Password cannot be empty");
         }
 
-        if (newPassword.length() < 6) {
-            throw new AnikAiCommonException("The password length cannot be less than 6 characters");
+        if (newPassword.length() < MIN_PASSWORD) {
+            throw new AnikAiCommonException("The password length cannot be less than " + MIN_PASSWORD + " characters");
         }
 
         UserPO userPO = userMapper.selectById(id);
@@ -408,7 +342,7 @@ public class UserService {
             throw new AnikAiCommonException("User does not exist");
         }
 
-        userPO.setPassword(encryptPassword(newPassword));
+        userPO.setPassword(PasswordHasher.hash(newPassword));
         userMapper.updateById(userPO);
         
         log.info("User password reset successfully: id={}, username={}", id, userPO.getUsername());
@@ -445,5 +379,14 @@ public class UserService {
             case ADMIN -> "administrator";
             case USER -> "Ordinary user";
         };
+    }
+
+    /** Without an administrator nobody could manage the platform any more. */
+    private void keepOneAdmin(UserPO user, Integer newRole) {
+        if (RoleEnum.isAdmin(user.getRole()) && !RoleEnum.isAdmin(newRole)
+                && userMapper.selectCount(new LambdaQueryWrapper<UserPO>()
+                        .eq(UserPO::getRole, RoleEnum.ADMIN.getRoleId())) <= 1) {
+            throw new AnikAiCommonException("This is the last administrator. Make somebody else administrator first.");
+        }
     }
 }

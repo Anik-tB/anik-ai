@@ -1,5 +1,6 @@
 package com.aianik.anik.ai.feature.agent.chain;
 
+import com.aianik.anik.ai.common.enums.agent.AgentStatusEnum;
 import com.aianik.anik.ai.persistence.admin.po.UserPO;
 import com.aianik.anik.ai.persistence.agent.mapper.AgentMapper;
 import com.aianik.anik.ai.persistence.agent.po.AgentPO;
@@ -28,7 +29,7 @@ public class InitContextHandler implements AgentChatHandler {
     public void handle(AgentChatContext ctx) {
         UserPO user = ctx.getRequestUser() != null ? ctx.getRequestUser() : UserSessionUtils.currentUserSession();
         AgentPO agent = agentMapper.selectById(ctx.getAgentId());
-        if (agent == null) {
+        if (agent == null || !AgentStatusEnum.ACTIVE.getStatus().equals(agent.getStatus())) {
             try {
                 ctx.getEmitter().send("Error: Agent not found: " + ctx.getAgentId(), MediaType.TEXT_PLAIN);
                 ctx.getEmitter().complete();

@@ -337,13 +337,18 @@ public class ClientInstanceManager {
             return;
         }
         try {
-            clientNodeMapper.updateBatchExpireAt(updates);
+            // One statement each: updating from a joined list is only possible in MySQL
+            for (ClientNodePO node : updates) {
+                clientNodeMapper.update(node, new LambdaQueryWrapper<ClientNodePO>()
+                        .eq(ClientNodePO::getAppId, node.getAppId())
+                        .eq(ClientNodePO::getHostId, node.getHostId()));
+            }
         } catch (Exception e) {
             log.error("Batch update of client nodes failed", e);
         }
     }
 
-    // ===========updateBatchExpireAt========== Scheduled task: cross-server warm-up ====================
+    // ==================== Scheduled task: cross-server warm-up ====================
 
     /**
      * Pull all unexpired client nodes from DB every 10 seconds and warm up the local cache

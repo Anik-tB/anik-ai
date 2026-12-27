@@ -1,10 +1,14 @@
 package com.aianik.anik.ai.admin.controller;
 
+import com.aianik.anik.ai.admin.service.LoginTokens;
+import org.springframework.http.ResponseCookie;
+import org.springframework.http.HttpHeaders;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
 import com.aianik.anik.ai.common.model.Result;
 import com.aianik.anik.ai.admin.security.annotation.LoginRequired;
 import com.aianik.anik.ai.admin.vo.PageResult;
 import com.aianik.anik.ai.admin.enums.RoleEnum;
-import com.aianik.anik.ai.admin.vo.AuthorizeRequestVO;
 import com.aianik.anik.ai.admin.vo.ChangePasswordRequestVO;
 import com.aianik.anik.ai.admin.vo.LoginRequestVO;
 import com.aianik.anik.ai.admin.vo.LoginResponseVO;
@@ -36,8 +40,18 @@ public class UserController {
      * user login (account password)
      */
     @PostMapping("/login")
-    public LoginResponseVO login(@RequestBody @Valid LoginRequestVO requestVO) {
-        return userService.login(requestVO);
+    public LoginResponseVO login(@RequestBody @Valid LoginRequestVO requestVO,
+                                 HttpServletRequest request, HttpServletResponse response) {
+        LoginResponseVO login = userService.login(requestVO, request.getRemoteAddr());
+        // Pictures are loaded by the browser itself, without the login header. This cookie is only read there.
+        response.addHeader(HttpHeaders.SET_COOKIE, ResponseCookie.from(ResourceController.COOKIE, login.getToken())
+                .httpOnly(true)
+                .secure(request.isSecure())
+                .sameSite("Strict")
+                .path(request.getContextPath() + "/resource")
+                .maxAge(LoginTokens.VALID_FOR)
+                .build().toString());
+        return login;
     }
 
     /**
@@ -80,12 +94,6 @@ public class UserController {
     /**
      * Authorized user (administrator)
      */
-    @PostMapping("/authorize/code")
-    @LoginRequired(role = RoleEnum.ADMIN)
-    public Result<String> authorizeUser(@RequestBody @Valid AuthorizeRequestVO requestVO) {
-        userService.authorizeUser(requestVO);
-        return Result.ok("Authorization successful", "Authorization successful");
-    }
 
     /**
      * renewUser info (administrator) - unified renew interface

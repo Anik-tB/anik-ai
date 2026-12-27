@@ -39,7 +39,9 @@ public class UserAgentService {
                 .map(UserAgentPO::getAgentId)
                 .collect(Collectors.toList());
         List<AgentPO> agents = agentMapper.selectByIds(agentIds);
-        return agents.stream().map(agentService::toResponseVO).collect(Collectors.toList());
+        return agents.stream()
+                .filter(agent -> AgentStatusEnum.ACTIVE.getStatus().equals(agent.getStatus()))
+                .map(agentService::toResponseVO).map(agentService::forCurrentUser).collect(Collectors.toList());
     }
 
     public List<AgentResponseVO> getMarket() {
@@ -56,7 +58,7 @@ public class UserAgentService {
         return agents.stream().map(po -> {
             AgentResponseVO vo = agentService.toResponseVO(po);
             vo.setSubscribed(subscribedIds.contains(po.getId()));
-            return vo;
+            return agentService.forCurrentUser(vo);
         }).collect(Collectors.toList());
     }
 

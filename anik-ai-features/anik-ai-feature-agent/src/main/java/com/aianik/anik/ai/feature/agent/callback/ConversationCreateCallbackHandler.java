@@ -1,5 +1,6 @@
 package com.aianik.anik.ai.feature.agent.callback;
 
+import com.aianik.anik.ai.persistence.security.AppScope;
 import com.aianik.anik.ai.common.dto.agent.ConversationCreateRequest;
 import com.aianik.anik.ai.common.enums.agent.StatusEnum;
 import com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiResult;
@@ -27,6 +28,7 @@ public class ConversationCreateCallbackHandler implements GrpcRequestHandler {
 
     private final AgentConversationMapper conversationMapper;
     private final AgentConversationRecordMapper recordMapper;
+    private final AppScope appScope;
 
     @Override
     public boolean supports(String uri) {
@@ -39,6 +41,9 @@ public class ConversationCreateCallbackHandler implements GrpcRequestHandler {
             ConversationCreateRequest req = JsonUtil.parseObject(request.getBody(), ConversationCreateRequest.class);
 
             // Create conversation if it does not exist
+            if (!appScope.hasAgent(request.getAppId(), req.getAgentId())) {
+                return GrpcAnikAiResult.newBuilder().setStatus(0).setMessage("This app has no access to the agent").build();
+            }
             long count = conversationMapper.selectCount(
                     new LambdaQueryWrapper<AgentConversationPO>()
                             .eq(AgentConversationPO::getConversationId, req.getConversationId()));

@@ -1,21 +1,12 @@
 package com.aianik.anik.ai.admin.interceptor;
 
+import com.aianik.anik.ai.admin.service.LoginTokens;
 import cn.hutool.core.util.StrUtil;
 import com.aianik.anik.ai.common.execption.AnikAiAuthenticationException;
-import com.aianik.anik.ai.common.util.JsonUtil;
 import com.aianik.anik.ai.admin.security.annotation.LoginRequired;
-import com.aianik.anik.ai.persistence.admin.mapper.UserMapper;
-import com.aianik.anik.ai.admin.dto.AudienceDTO;
 import com.aianik.anik.ai.admin.enums.RoleEnum;
 import com.aianik.anik.ai.persistence.admin.po.UserPO;
 import com.aianik.anik.ai.persistence.security.UserSessionUtils;
-import com.auth0.jwt.JWT;
-import com.auth0.jwt.JWTVerifier;
-import com.auth0.jwt.algorithms.Algorithm;
-import com.auth0.jwt.exceptions.JWTVerificationException;
-import com.auth0.jwt.exceptions.TokenExpiredException;
-import com.auth0.jwt.interfaces.DecodedJWT;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +19,6 @@ import org.springframework.web.servlet.ModelAndView;
 import java.lang.reflect.Method;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * system login authentication interceptor
@@ -41,7 +31,7 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class AuthenticationInterceptor implements HandlerInterceptor {
     public static final String AUTHENTICATION = "Anik-Ai-Auth";
-    private final UserMapper userMapper;
+    private final LoginTokens loginTokens;
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
@@ -68,7 +58,7 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
         }
 
         //Verify token and get user information
-        UserPO userPO = verifyTokenAndGetUser(token);
+        UserPO userPO = loginTokens.verify(token);
 
         // Check role permissions
         RoleEnum requiredRole = loginRequired.role();
@@ -85,47 +75,6 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
     /**
      * Verify token and get user information
      */
-    private UserPO verifyTokenAndGetUser(String token) {
-        try {
-            //Decode tokenGet user information
-            DecodedJWT jwt = JWT.decode(token);
-            List<String> audience = jwt.getAudience();
-            
-            if (audience == null || audience.isEmpty()) {
-                throw new AnikAiAuthenticationException("Token format error");
-            }
-
-            AudienceDTO audienceDTO = JsonUtil.parseObject(audience.get(0), AudienceDTO.class);
-            if (audienceDTO == null || StrUtil.isBlank(audienceDTO.getUsername())) {
-                throw new AnikAiAuthenticationException("Token format error");
-            }
-
-            //Query user
-            UserPO userPO = userMapper.selectOne(
-                new LambdaQueryWrapper<UserPO>().eq(UserPO::getUsername, audienceDTO.getUsername())
-            );
-
-            if (Objects.isNull(userPO)) {
-                throw new AnikAiAuthenticationException("User does not exist");
-            }
-
-            // Verify token signature (using authorization code)
-            JWTVerifier verifier = JWT.require(Algorithm.HMAC256(userPO.getPassword())).build();
-            verifier.verify(token);
-
-            return userPO;
-
-        } catch (TokenExpiredException e) {
-            log.warn("Token has expired: {}", e.getMessage());
-            throw new AnikAiAuthenticationException("Login has expired, please log in again");
-        } catch (JWTVerificationException e) {
-            log.warn("Token verification failed: {}", e.getMessage());
-            throw new AnikAiAuthenticationException("Token verification failed");
-        } catch (Exception e) {
-            log.error("Token parsing exception", e);
-            throw new AnikAiAuthenticationException("Authentication failed");
-        }
-    }
 
     @Override
     public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {

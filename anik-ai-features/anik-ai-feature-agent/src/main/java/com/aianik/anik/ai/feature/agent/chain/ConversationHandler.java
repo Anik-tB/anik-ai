@@ -27,15 +27,26 @@ public class ConversationHandler implements AgentChatHandler {
         if (ctx.isTerminated()) {
             return;
         }
+        if (ctx.getConversationId() == null || ctx.getConversationId().isBlank()
+                || ctx.getContent() == null || ctx.getContent().isBlank()) {
+            stop(ctx, "The conversation and the message cannot be empty");
+            return;
+        }
         Long agentId = ctx.getAgentId();
         String conversationId = ctx.getConversationId();
         String content = ctx.getContent();
         Long userId = ctx.getUser().getId();
 
-        Long convCount = conversationMapper.selectCount(
+        AgentConversationPO conversation = conversationMapper.selectOne(
                 new LambdaQueryWrapper<AgentConversationPO>()
-                        .eq(AgentConversationPO::getConversationId, conversationId));
-        if (convCount == 0) {
+                        .eq(AgentConversationPO::getConversationId, conversationId).last("LIMIT 1"));
+        if (conversation != null
+                && !(agentId.equals(conversation.getAgentId()) && userId.equals(conversation.getUserId()))) {
+            // Somebody else's conversation: its history must not reach this chat
+            stop(ctx, "Conversation does not exist");
+            return;
+        }
+        if (conversation == null) {
             conversationMapper.insert(AgentConversationPO.builder()
                     .agentId(agentId)
                     .userId(userId)
@@ -53,5 +64,15 @@ public class ConversationHandler implements AgentChatHandler {
                 .status(StatusEnum.RUNNING.getValue())
                 .build());
 
+    }
+
+    private static void stop(AgentChatContext ctx, String message) {
+        ctx.setTerminated(true);
+        try {
+            ctx.getEmitter().send("[ERROR] " + message);
+        } catch (Exception ignored) {
+            // the visitor has already left
+        }
+        ctx.getEmitter().complete();
     }
 }

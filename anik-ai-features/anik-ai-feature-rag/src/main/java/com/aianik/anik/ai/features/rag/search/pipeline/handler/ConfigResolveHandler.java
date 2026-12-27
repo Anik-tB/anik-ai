@@ -18,6 +18,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ConfigResolveHandler implements RagSearchHandler {
 
+    private static final int DEFAULT_RESULTS = 5;
+
     private final RagMapper knowledgeMapper;
 
     @Override
@@ -40,9 +42,21 @@ public class ConfigResolveHandler implements RagSearchHandler {
             }
         }
 
-        ctx.setSearchParams(configDO.getSearchParams() != null
-                ? configDO.getSearchParams() : new RagConfigDO.SearchParams());
-        ctx.setModelParams(configDO.getModelParams());
+        ctx.setSearchParams(withDefaults(configDO.getSearchParams()));
+        ctx.setModelParams(configDO.getModelParams() != null
+                ? configDO.getModelParams() : new RagConfigDO.ModelParams());
         ctx.setQuery(ctx.getOriginalQuery());
+    }
+
+    /** A knowledge base nobody has changed the search settings of has none yet. */
+    static RagConfigDO.SearchParams withDefaults(RagConfigDO.SearchParams params) {
+        RagConfigDO.SearchParams p = params != null ? params : new RagConfigDO.SearchParams();
+        if (p.getResultCount() == null || p.getResultCount() < 1) {
+            p.setResultCount(DEFAULT_RESULTS);
+        }
+        if (p.getEnterRerankCount() == null || p.getEnterRerankCount() < 1) {
+            p.setEnterRerankCount(DEFAULT_RESULTS * 2);
+        }
+        return p;
     }
 }

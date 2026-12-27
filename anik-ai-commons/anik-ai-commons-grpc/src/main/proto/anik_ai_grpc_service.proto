@@ -3,14 +3,15 @@ syntax = "proto3";
 option java_multiple_files = true;
 option java_package = "com.aianik.anik.ai.common.grpc.auto";
 
-// 统一请求信封
+// Envelope of every request. After a change run (protoc 3.25.5):
+// protoc -I src/main/proto --java_out=src/main/java src/main/proto/anik_ai_grpc_service.proto
 message GrpcAnikAiRequest {
   int64  reqId    = 1;
   Metadata metadata = 2;
   string body      = 3;
 }
 
-// 统一响应信封
+// Envelope of every answer
 message GrpcAnikAiResult {
   int64  reqId    = 1;
   int32  status   = 2;

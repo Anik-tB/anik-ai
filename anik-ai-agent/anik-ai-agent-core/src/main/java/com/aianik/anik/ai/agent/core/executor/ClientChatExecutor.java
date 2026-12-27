@@ -136,7 +136,8 @@ public class ClientChatExecutor {
             throw new IllegalArgumentException("Model config is required");
         }
 
-        ConfigExtAttrsDTO extConfig = modelConfig.getConfigJson();
+        ConfigExtAttrsDTO extConfig = modelConfig.getConfigJson() != null
+                ? modelConfig.getConfigJson() : new ConfigExtAttrsDTO();
 
         Long timeoutMs = extConfig.getTimeoutMs();
         long readTimeoutMs = (timeoutMs != null && timeoutMs > 0) ? timeoutMs : 60_000L;

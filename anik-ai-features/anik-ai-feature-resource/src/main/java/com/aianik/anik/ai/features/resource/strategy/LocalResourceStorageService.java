@@ -78,6 +78,11 @@ public class LocalResourceStorageService implements ResourceStorageService {
     }
 
     private Path resolveAbsolute(String storageKey) {
-        return Paths.get(resourceConfig.getUploadDir()).resolve(storageKey);
+        Path root = Paths.get(resourceConfig.getUploadDir()).toAbsolutePath().normalize();
+        Path path = root.resolve(storageKey).normalize();
+        if (!path.startsWith(root)) {
+            throw new AnikAiException("Illegal storage key: " + storageKey);
+        }
+        return path;
     }
 }

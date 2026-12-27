@@ -102,7 +102,7 @@ public class OpenAiEmbeddingModelFactory implements EmbeddingModelFactory {
      */
     private OpenAiEmbeddingOptions parseAndBuildOptions(ConfigExtAttrsDTO configJson, String modelKey) {
         if (configJson == null) {
-            return null;
+            return OpenAiEmbeddingOptions.builder().model(modelKey).build();
         }
         try {
             OpenAiEmbeddingOptions.Builder builder = OpenAiEmbeddingOptions.builder();

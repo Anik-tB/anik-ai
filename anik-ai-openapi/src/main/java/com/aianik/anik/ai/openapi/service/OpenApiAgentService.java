@@ -1,5 +1,6 @@
 package com.aianik.anik.ai.openapi.service;
 
+import com.aianik.anik.ai.openapi.security.OpenApiSessionUtils;
 import com.aianik.anik.ai.common.enums.agent.AgentStatusEnum;
 import com.aianik.anik.ai.common.execption.AnikAiException;
 import com.aianik.anik.ai.common.openapi.dto.OpenApiAgentVO;
@@ -28,17 +29,24 @@ public class OpenApiAgentService {
         List<AgentPO> agents = agentMapper.selectList(
                 new LambdaQueryWrapper<AgentPO>()
                         .eq(AgentPO::getStatus, AgentStatusEnum.ACTIVE.getStatus())
+                        .eq(AgentPO::getAppId, OpenApiSessionUtils.current().getAppId())
                         .orderByDesc(AgentPO::getUpdateDt));
 
         return agents.stream().map(this::toVO).collect(Collectors.toList());
     }
 
     public OpenApiAgentVO getAgent(Long agentId) {
-        AgentPO agent = agentMapper.selectById(agentId);
-        if (agent == null) {
+        return toVO(requireOwn(agentId));
+    }
+
+    /** An app can only use its own agents. */
+    public AgentPO requireOwn(Long agentId) {
+        AgentPO agent = agentId == null ? null : agentMapper.selectById(agentId);
+        if (agent == null || !AgentStatusEnum.ACTIVE.getStatus().equals(agent.getStatus())
+                || !OpenApiSessionUtils.current().getAppId().equals(agent.getAppId())) {
             throw new AnikAiException("Agent does not exist: " + agentId);
         }
-        return toVO(agent);
+        return agent;
     }
 
     private OpenApiAgentVO toVO(AgentPO po) {

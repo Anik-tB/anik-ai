@@ -158,7 +158,7 @@ public class AnikAiAgentAutoConfiguration {
     public ClientSkillToolResolver clientSkillToolResolver(RpcClient rpcClient,
                                                            AnikAiAgentProperties props) {
         String skillTempDir = props.getSkillTempDir() != null ? props.getSkillTempDir() : "/tmp/anik-ai-agent/skills";
-        return new ClientSkillToolResolver(rpcClient, skillTempDir);
+        return new ClientSkillToolResolver(rpcClient, skillTempDir, props.getTools());
     }
 
     @Bean

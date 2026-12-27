@@ -1,5 +1,6 @@
 package com.aianik.anik.ai.admin.service.skill;
 
+import java.io.OutputStream;
 import cn.hutool.core.util.StrUtil;
 import com.aianik.anik.ai.common.execption.AnikAiCommonException;
 import com.aianik.anik.ai.common.execption.AnikAiException;
@@ -47,6 +48,9 @@ import static com.aianik.anik.ai.common.constants.SystemConstants.SKILL_MD;
 @Service
 @RequiredArgsConstructor
 public class SkillService {
+
+    private static final int MAX_ENTRIES = 1000;
+    private static final long MAX_UNPACKED_BYTES = 50L * 1024 * 1024;
 
     private final SkillMapper skillMapper;
     private final SkillFileMapper skillFileMapper;
@@ -778,7 +782,12 @@ public class SkillService {
     private void unzip(InputStream inputStream, Path targetDir) throws IOException {
         try (ZipArchiveInputStream zis = new ZipArchiveInputStream(inputStream, StandardCharsets.UTF_8.name(), false, true)) {
             ArchiveEntry entry;
+            int entries = 0;
+            long left = MAX_UNPACKED_BYTES;
             while ((entry = zis.getNextEntry()) != null) {
+                if (++entries > MAX_ENTRIES) {
+                    throw new AnikAiCommonException("The skill package has more than " + MAX_ENTRIES + " files");
+                }
                 Path entryPath = targetDir.resolve(entry.getName()).normalize();
                 // Prevent zip slip
                 if (!entryPath.startsWith(targetDir)) {
@@ -788,7 +797,17 @@ public class SkillService {
                     Files.createDirectories(entryPath);
                 } else {
                     Files.createDirectories(entryPath.getParent());
-                    Files.copy(zis, entryPath, StandardCopyOption.REPLACE_EXISTING);
+                    try (OutputStream out = Files.newOutputStream(entryPath)) {
+                        byte[] buffer = new byte[8192];
+                        int n;
+                        while ((n = zis.read(buffer)) > 0) {
+                            left -= n;
+                            if (left < 0) {
+                                throw new AnikAiCommonException("The unpacked skill is larger than 50 MB");
+                            }
+                            out.write(buffer, 0, n);
+                        }
+                    }
                 }
             }
         }

@@ -142,8 +142,9 @@ public class ClientHeartbeatScheduler {
             if (result.getStatus() != HEARTBEAT_STATUS_SUCCESS) {
                 log.warn("Heartbeat rejected: {}", result.getMessage());
             }
-        } catch (Exception e) {
-            log.warn("Heartbeat failed: {}, attempting reconnect", e.getMessage());
+        } catch (Throwable e) {
+            // An error that leaves this method would end all further heartbeats without a word
+            log.warn("Heartbeat failed: {}, attempting reconnect", e.toString(), e instanceof Error ? e : null);
             attemptReconnect();
         }
     }

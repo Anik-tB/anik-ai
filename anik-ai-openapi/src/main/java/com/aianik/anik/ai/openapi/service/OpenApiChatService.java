@@ -31,6 +31,7 @@ public class OpenApiChatService {
     private static final long SYNC_CHAT_TIMEOUT_MS = 300_000L;
     private final OpenApiUserResolver openApiUserResolver;
     private final AgentChatService agentChatService;
+    private final OpenApiAgentService openApiAgentService;
 
     /**
      * streaming conversation — Returns an SseEmitter that pushes each text chunk via SSE events
@@ -38,6 +39,7 @@ public class OpenApiChatService {
     public SseEmitter chatStream(OpenApiChatRequest request) {
         SseEmitter sseEmitter = new SseEmitter(0L);
         SseWrappingEmitter wrapper = new SseWrappingEmitter(sseEmitter, request.getConversationId());
+        openApiAgentService.requireOwn(request.getAgentId());
         UserPO requestUser = resolveRequestUser(request.getOpenId());
 
         agentChatService.chat(AgentChatCommand.builder()
@@ -60,6 +62,7 @@ public class OpenApiChatService {
     public OpenApiChatSyncResponse chatSync(OpenApiChatRequest request) {
         long start = System.currentTimeMillis();
         CollectingEmitter collector = new CollectingEmitter();
+        openApiAgentService.requireOwn(request.getAgentId());
         UserPO requestUser = resolveRequestUser(request.getOpenId());
 
         agentChatService.chat(AgentChatCommand.builder()

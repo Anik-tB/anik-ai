@@ -1,0 +1,33 @@
+# The platform and one agent node:
+#   echo "ANIK_AI_APP_TOKEN=$(openssl rand -hex 24)" > .env
+#   docker compose up --build
+#   docker compose exec server cat /data/initial-admin-password.txt
+name: anik-ai-app
+
+services:
+  server:
+    build: { context: ., target: server }
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ANIK_AI_BOOTSTRAP_APP_ID: default
+      ANIK_AI_BOOTSTRAP_APP_TOKEN: ${ANIK_AI_APP_TOKEN:?write ANIK_AI_APP_TOKEN into .env first, see above}
+      ANIK_AI_ADMIN_PASSWORD: ${ANIK_AI_ADMIN_PASSWORD:-}
+      ANIK_AI_TIMEZONE: ${ANIK_AI_TIMEZONE:-UTC}
+    volumes:
+      - server-data:/data
+    restart: unless-stopped
+
+  agent:
+    build: { context: ., target: agent }
+    environment:
+      ANIK_AI_APP_ID: default
+      ANIK_AI_APP_TOKEN: ${ANIK_AI_APP_TOKEN:?}
+      ANIK_AI_SERVER_HOST: server
+      ANIK_AI_SHELL_ENABLED: ${ANIK_AI_SHELL_ENABLED:-false}
+    depends_on:
+      server: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  server-data:

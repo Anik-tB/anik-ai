@@ -11,7 +11,9 @@ public enum StoreInstanceTypeEnum {
     PG_VECTOR(1, "PG vector library"),
     MILVUS(2, "Milvus"),
     ELASTICSEARCH(3, "Elasticsearch"),
-    PG_FULLTEXT(4, "PG full text search");
+    PG_FULLTEXT(4, "PG full text search"),
+    /** Vectors in the database of the server itself */
+    BUILT_IN(5, "Built-in vector store");
 
     @EnumValue
     private final Integer type;

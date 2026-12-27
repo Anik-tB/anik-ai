@@ -30,7 +30,10 @@ public class AnikAiSpringbootApplication {
 
 
     public static void main(String[] args) {
-        TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"));
+        String zone = System.getenv("ANIK_AI_TIMEZONE");
+        if (zone != null && !zone.isBlank()) {
+            TimeZone.setDefault(TimeZone.getTimeZone(java.time.ZoneId.of(zone.trim())));
+        }
         SpringApplication.run(AnikAiSpringbootApplication.class, args);
     }
 }

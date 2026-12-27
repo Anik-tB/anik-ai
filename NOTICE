@@ -5,5 +5,15 @@ Licensed under the Apache License, Version 2.0 (see LICENSE).
 
 Changes made in this repository:
 - renamed from Snail AI to Anik AI, comments translated into English
-- gRPC calls between server and agent nodes are refused without a valid app token
-- validation errors no longer repeat the rejected value (it could be a password)
+- gRPC messages generated again (the rename had broken them, chats could not run)
+- gRPC calls need the token of an app, and are limited to the data of that app
+- logins: salted PBKDF2 passwords, tokens signed with a server secret, limit for wrong tries,
+  no default password, registration off, removed an "authorize" call without effect
+- API keys of models encrypted with AES-GCM and the secret of the installation
+- files need a login and are shown safely; conversations belong to their user;
+  instructions and MCP settings are only sent to administrators
+- shell tool off by default, with working time limit, clean environment and fixed directory;
+  HTTP tool cannot reach private addresses; limits for skill packages
+- built-in vector store in the own database; database kept in a file; tables created and upgraded at start
+- fixes: history after a restart, embedding options, default search settings, tool parameter names
+- Docker files, tests, settings by environment variables, documentation

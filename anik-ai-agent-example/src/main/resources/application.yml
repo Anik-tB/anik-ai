@@ -1,5 +1,5 @@
 server:
-  port: 8081   # Demo service port
+  port: ${ANIK_AI_AGENT_HTTP_PORT:8081}   # Demo service port
 
 # Swagger UI configuration
 springdoc:
@@ -29,21 +29,28 @@ anik-ai:
     # ==================== Server connection ====================
     # Server-side gRPC address (i.e. anik-ai.server.grpc-port of anik-ai-starter)
     server:
-      host: 127.0.0.1
-      port: 18888
+      host: ${ANIK_AI_SERVER_HOST:127.0.0.1}
+      port: ${ANIK_AI_SERVER_PORT:18888}
 
     # ==================== Client configuration ====================
     # This client gRPC port (Server distributes Chat requests through this port)
   # Application ID (obtained after creation on Server "Application Management" page)
-    app-id: anik-ai-agent-demo
+    app-id: ${ANIK_AI_APP_ID:anik-ai-agent-demo}
 
     # Authentication token (automatically generated when the Server "Application Management" page is created)
-    token: SAI_ad27bd9de937499c8387336c8deb4cf0
+    token: ${ANIK_AI_APP_TOKEN:}
 
-    port: 18889
+    port: ${ANIK_AI_AGENT_PORT:18889}
+    # Address the server reaches this node at (empty: found automatically)
+    host: ${ANIK_AI_AGENT_HOST:}
+    tools:
+      # Lets the model run shell commands on this machine. Only inside a container.
+      shell-enabled: ${ANIK_AI_SHELL_ENABLED:false}
+      # Hosts in the own network the model may call
+      http-allowed-hosts: ${ANIK_AI_HTTP_ALLOWED_HOSTS:}
 
     # Skill file temporary directory
-    skill-temp-dir: /tmp/anik-ai-agent/skills
+    skill-temp-dir: ${ANIK_AI_SKILL_DIR:${java.io.tmpdir}/anik-ai-agent/skills}
 
     # ==================== OpenAPI Client Configuration ====================
     open-api:
@@ -51,7 +58,7 @@ anik-ai:
       enabled: true
 
       # Server HTTP port
-      web-port: 8080
+      web-port: ${ANIK_AI_SERVER_HTTP_PORT:8080}
 
       # Whether to use HTTPS
       https: false

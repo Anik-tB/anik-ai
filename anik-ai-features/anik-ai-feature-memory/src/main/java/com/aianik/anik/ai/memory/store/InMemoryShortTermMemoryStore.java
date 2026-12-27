@@ -58,7 +58,8 @@ public class InMemoryShortTermMemoryStore implements ShortTermMemoryStore {
         LinkedList<ShortTermMessage> list = store.get(query.getConversationId());
 
         List<ShortTermMessage> all;
-        if (list == null || list.isEmpty()) {
+        if (list == null || list.size() <= 1) {
+            // After a restart only the message just sent is here, the rest is in the database
             // No data in memory: fall back from DB and backfill
             all = loadFromDbAndFill(query, cap);
         } else {
@@ -90,14 +91,16 @@ public class InMemoryShortTermMemoryStore implements ShortTermMemoryStore {
                         .eq(AgentConversationRecordPO::getAgentId, query.getAgentId())
                         .eq(AgentConversationRecordPO::getConversationId, query.getConversationId())
                         .eq(AgentConversationRecordPO::getUserId, query.getUserId())
-                        .orderByAsc(AgentConversationRecordPO::getCreateDt)
+                        .orderByDesc(AgentConversationRecordPO::getCreateDt)
+                        .orderByDesc(AgentConversationRecordPO::getId)
                         .last("LIMIT " + windowSize));
 
         if (records.isEmpty()) {
             return Collections.emptyList();
         }
 
-        List<ShortTermMessage> messages = records.stream()
+        // The newest messages were read, they are needed in the order they were written
+        List<ShortTermMessage> messages = records.reversed().stream()
                 .map(r -> new ShortTermMessage(r.getRole(), r.getContent()))
                 .collect(Collectors.toList());
 

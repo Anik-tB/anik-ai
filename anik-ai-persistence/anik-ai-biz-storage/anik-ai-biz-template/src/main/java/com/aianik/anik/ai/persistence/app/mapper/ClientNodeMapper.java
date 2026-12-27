@@ -12,9 +12,4 @@ public interface ClientNodeMapper extends BaseMapper<ClientNodePO> {
      * Insert client nodes in batches
      */
     int insertBatch(@Param("list") List<ClientNodePO> list);
-
-    /**
-     * Expiration time and status of batch renewclient end nodes
-     */
-    int updateBatchExpireAt(@Param("list") List<ClientNodePO> list);
 }

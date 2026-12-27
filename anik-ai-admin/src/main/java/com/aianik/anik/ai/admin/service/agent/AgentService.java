@@ -1,5 +1,7 @@
 package com.aianik.anik.ai.admin.service.agent;
 
+import com.aianik.anik.ai.admin.enums.RoleEnum;
+import com.aianik.anik.ai.memory.store.ShortTermMemoryStore;
 import cn.hutool.core.util.ObjUtil;
 import cn.hutool.core.util.StrUtil;
 import com.aianik.anik.ai.common.enums.agent.AgentStatusEnum;
@@ -55,6 +57,7 @@ public class AgentService {
     private final AiModelConfigService aiModelConfigService;
     private final McpServerService mcpServerService;
     private final SkillService skillService;
+    private final ShortTermMemoryStore shortTermMemoryStore;
 
     public PageResult<List<AgentResponseVO>> page(AgentQueryVO query) {
         LambdaQueryWrapper<AgentPO> wrapper = new LambdaQueryWrapper<>();
@@ -153,13 +156,16 @@ public class AgentService {
         if (po == null) {
             throw new AnikAiCommonException("Agent does not exist: {}", id);
         }
+        if (!AgentStatusEnum.ACTIVE.getStatus().equals(po.getStatus()) && !isAdmin()) {
+            throw new AnikAiCommonException("Agent does not exist: {}", id);
+        }
         // Increase views
         AgentPO update = new AgentPO();
         update.setId(id);
         update.setViewCount(po.getViewCount() != null ? po.getViewCount() + 1 : 1);
         agentMapper.updateById(update);
 
-        return toResponseVO(po);
+        return forCurrentUser(toResponseVO(po));
     }
 
     public AgentResponseVO update(Long id, AgentRequestVO request) {
@@ -259,6 +265,7 @@ public class AgentService {
                         .eq(ConversationSummaryPO::getConversationId, conversationId)
                         .eq(ConversationSummaryPO::getAgentId, agentId));
         agentConversationMapper.deleteById(conversation.getId());
+        shortTermMemoryStore.evict(conversationId);
         log.info("Delete conversation successfully: agentId={}, conversationId={}, userId={}", agentId, conversationId, userId);
     }
 
@@ -459,4 +466,30 @@ public class AgentService {
                 .collect(Collectors.toList());
     }
 
+
+    /**
+     * Instructions, connection settings of MCP servers (with their passwords) and internal ids
+     * are only for administrators.
+     */
+    public AgentResponseVO forCurrentUser(AgentResponseVO vo) {
+        if (isAdmin()) {
+            return vo;
+        }
+        vo.setInstruction(null);
+        vo.setAppId(null);
+        vo.setRagId(null);
+        if (vo.getMcpServers() != null) {
+            vo.setMcpServers(vo.getMcpServers().stream().map(server -> McpServerResponseVO.builder()
+                    .id(server.getId())
+                    .name(server.getName())
+                    .description(server.getDescription())
+                    .status(server.getStatus())
+                    .build()).toList());
+        }
+        return vo;
+    }
+
+    private static boolean isAdmin() {
+        return RoleEnum.isAdmin(UserSessionUtils.currentUserSession().getRole());
+    }
 }

@@ -1,5 +1,6 @@
 package com.aianik.anik.ai.features.rag.handle;
 
+import com.aianik.anik.ai.persistence.security.AppScope;
 import com.aianik.anik.ai.common.dto.rag.RagSearchRequest;
 import com.aianik.anik.ai.common.dto.rag.RagSearchResponse;
 import com.aianik.anik.ai.common.grpc.auto.GrpcAnikAiResult;
@@ -26,6 +27,7 @@ import org.springframework.stereotype.Component;
 public class RagSearchCallbackHandler implements GrpcRequestHandler {
 
     private final RagSearchService ragSearchService;
+    private final AppScope appScope;
 
     @Override
     public boolean supports(String uri) {
@@ -40,6 +42,9 @@ public class RagSearchCallbackHandler implements GrpcRequestHandler {
             String query = ragSearchRequest.getQuery();
             if (ragId == null || query == null || query.isBlank()) {
                 return buildError("ragId and query are required");
+            }
+            if (!appScope.hasKnowledge(request.getAppId(), ragId)) {
+                return buildError("This app has no access to the knowledge base");
             }
 
             RagSearchRequestDTO req = new RagSearchRequestDTO();

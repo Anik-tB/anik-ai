@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${ANIK_AI_PORT:8080}
   servlet:
     context-path: /anik-ai
 
@@ -19,17 +19,18 @@ spring:
       matching-strategy: ant_path_matcher
   profiles:
     active: dev
+  ai:
+    mcp:
+      server:
+        enabled: false
   datasource:
     name: anik_ai
-    driver-class-name: org.h2.Driver
-    url: jdbc:h2:mem:anik_ai;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_UPPER=FALSE
-    username: sa
-    password: ""
+    driver-class-name: ${ANIK_AI_DB_DRIVER:org.h2.Driver}
+    # Kept in a file, so nothing is lost at a restart. For MySQL set ANIK_AI_DB_*.
+    url: ${ANIK_AI_DB_URL:jdbc:h2:file:${anik-ai.data-dir}/anik_ai;MODE=MySQL;DATABASE_TO_UPPER=FALSE}
+    username: ${ANIK_AI_DB_USER:sa}
+    password: ${ANIK_AI_DB_PASSWORD:}
     type: com.zaxxer.hikari.HikariDataSource
-  sql:
-    init:
-      mode: always
-      schema-locations: classpath:anik_ai_schema.sql
     hikari:
       connection-timeout: 30000
       minimum-idle: 5
@@ -40,20 +41,34 @@ spring:
       max-lifetime: 1800000
       connection-test-query: SELECT 1
 anik-ai:
+  # Database, secret and first password. Belongs into every backup.
+  data-dir: ${ANIK_AI_DATA_DIR:./data}
   server:
-    grpc-port: 18888
+    grpc-port: ${ANIK_AI_GRPC_PORT:18888}
+  security:
+    # Empty: a secret is created in the data directory at the first start
+    secret: ${ANIK_AI_SECRET:}
+    # Only used for the very first start
+    admin-password: ${ANIK_AI_ADMIN_PASSWORD:}
+    # true: everybody who opens the page can make an account
+    allow-registration: ${ANIK_AI_ALLOW_REGISTRATION:false}
+  bootstrap:
+    # Creates this app at the start, so that an agent node can connect right away
+    app-id: ${ANIK_AI_BOOTSTRAP_APP_ID:}
+    app-token: ${ANIK_AI_BOOTSTRAP_APP_TOKEN:}
   skill:
-    upload-dir: ./upload/skills
+    upload-dir: ${anik-ai.data-dir}/upload/skills
+  # Only to read API keys saved by versions before the server secret
   crypto:
     secret-key: ${ANIK_AI_CRYPTO_KEY:0123456789abcdef0123456789abcdef}
     iv: ${ANIK_AI_CRYPTO_IV:fedcba9876543210fedcba9876543210}
   resource:
-    storage-type: LOCAL
-    upload-dir: ./upload/resource
+    storage-type: ${ANIK_AI_STORAGE:LOCAL}
+    upload-dir: ${anik-ai.data-dir}/upload/resource
     minio:
-      endpoint: http://localhost:9000
-      access-key: minioadmin
-      secret-key: minioadmin
+      endpoint: ${ANIK_AI_MINIO_ENDPOINT:http://localhost:9000}
+      access-key: ${ANIK_AI_MINIO_ACCESS_KEY:}
+      secret-key: ${ANIK_AI_MINIO_SECRET_KEY:}
       bucket: anik-ai
   # short term memory configuration
   memory:
